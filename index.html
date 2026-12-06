@@ -138,6 +138,20 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .team-card.t2{border-color:rgba(255,203,5,0.5);}
 
 
+
+/* ── INDIVIDUAL STANDINGS ── */
+.ist{margin:12px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:#fff;box-shadow:0 1px 4px rgba(0,39,76,.06);}
+.ist-h{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--blue);color:var(--maize);font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;padding:12px 14px;border-bottom:3px solid var(--maize);}
+.ist-sub{font-size:11px;color:rgba(255,255,255,.7);text-transform:none;letter-spacing:0;font-weight:normal;}
+.ist-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);}
+.ist-row.lead{background:rgba(255,203,5,.12);}
+.ist-rank{min-width:26px;font-size:15px;font-weight:bold;color:var(--text-dim);text-align:center;}
+.ist-name{font-size:15px;font-weight:bold;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ist-rec{font-size:11px;color:var(--text-muted);}
+.ist-pts{text-align:right;min-width:44px;}
+.ist-pts b{display:block;font-size:24px;line-height:1;color:var(--blue);}
+.ist-pts span{font-size:10px;color:var(--text-dim);text-transform:uppercase;}
+.ist-foot{font-size:11px;color:var(--text-muted);padding:8px 14px;background:var(--surface2);}
 /* ── MATCH HEADER ── */
 .match-card-header.mh{display:block;padding:0;}
 .mh-top{display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer;-webkit-user-select:none;user-select:none;}
@@ -873,7 +887,45 @@ function adjustPtw(delta){
 }
 
 
-function countsForTeamScore(m){return m.countsForTeam!==false;}
+function isRollupChild(m){return !!(m&&m.linkedFrom&&m.matchType==='individual'&&!m.is1v1);}
+function countsForTeamScore(m){return m.countsForTeam!==false&&!isRollupChild(m);}
+function scoringMode(){return state.settings&&state.settings.scoringMode==='individual'?'individual':'team';}
+function playerStandings(){
+  const rows={};state.players.forEach(p=>rows[p.id]={p,pts:0,w:0,l:0,h:0,played:0});
+  state.matches.forEach(m=>{
+    if(!countsForTeamScore(m)) return;
+    const r=mResult(m);if(!r||!r.winner) return;
+    const s1=new Set(m.team1Players||[]),s2=new Set([...(m.team2Players||[])].filter(id=>!s1.has(id)));
+    const credit=(ids,side)=>ids.forEach(id=>{const x=rows[id];if(!x)return;x.played++;
+      if(r.winner==='half'){x.h++;x.pts+=0.5;}else if(r.winner===side){x.w++;x.pts+=1;}else x.l++;});
+    credit(s1,'team1');credit(s2,'team2');
+  });
+  return Object.values(rows).sort((a,b)=>b.pts-a.pts||b.w-a.w||a.l-b.l||a.p.name.localeCompare(b.p.name));
+}
+function fmtHalf(n){return Number.isInteger(n)?String(n):(Math.floor(n)?Math.floor(n)+'½':'½');}
+function renderIndividualStandings(){
+  const rows=playerStandings();
+  const decided=state.matches.filter(m=>countsForTeamScore(m)&&mResult(m).winner).length;
+  if(!rows.length) return '<div class="card"><div class="empty-state" style="padding:20px;">Add players on the Teams tab to see the standings.</div></div>';
+  let rank=0,prev=null;
+  const body=rows.map((x,i)=>{
+    if(prev===null||x.pts!==prev){rank=i+1;prev=x.pts;}
+    const tied=rows.filter(y=>y.pts===x.pts).length>1&&x.played>0;
+    const lead=rank===1&&x.pts>0;
+    const init=x.p.name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+    return '<div class="ist-row'+(lead?' lead':'')+'">'+
+      '<div class="ist-rank">'+(lead&&!tied?'🏆':(tied?'T':'')+rank)+'</div>'+
+      '<div class="player-avatar" style="width:34px;height:34px;background:var(--blue);color:var(--maize);">'+init+'</div>'+
+      '<div style="flex:1;min-width:0;"><div class="ist-name">'+x.p.name+'</div><div class="ist-rec">'+x.w+'W · '+x.l+'L · '+x.h+'H'+(x.played?' · '+x.played+' played':'')+'</div></div>'+
+      '<div class="ist-pts"><b>'+fmtHalf(x.pts)+'</b><span>pts</span></div>'+
+    '</div>';
+  }).join('');
+  return '<div class="ist">'+
+    '<div class="ist-h"><span>🏌️ Individual Standings</span><span class="ist-sub">'+decided+' match'+(decided===1?'':'es')+' decided</span></div>'+
+    body+
+    '<div class="ist-foot">Win = 1 pt · Halve = ½ pt. A team match counts once for each player on it.</div>'+
+  '</div>';
+}
 function teamPts(tn){
   const scoringMatches=state.matches.filter(countsForTeamScore);
   if(tn===1||tn===2) return scoringMatches.reduce((pts,m)=>{const r=mResult(m);if(r.winner==='team'+tn)return pts+r.points;if(r.winner==='half')return pts+0.5;return pts;},0);
@@ -1795,7 +1847,7 @@ function renderScoreboard(){
   const _t1w=Math.round((t1/_tot)*100);
   const _t2w=100-_t1w;
 
-  return`<div style="background:var(--blue);border-radius:var(--radius-lg);margin:12px;overflow:hidden;">
+  const _top=scoringMode()==='individual'?renderIndividualStandings():`<div style="background:var(--blue);border-radius:var(--radius-lg);margin:12px;overflow:hidden;">
     <!-- Team score bar -->
     <div style="display:flex;align-items:stretch;min-height:80px;">
       <!-- Team 1 -->
@@ -1828,10 +1880,8 @@ function renderScoreboard(){
       <div style="width:${_t1w}%;background:${state.team1.color};opacity:0.85;transition:width 0.4s;"></div>
       <div style="width:${_t2w}%;background:${state.team2.color};opacity:0.85;transition:width 0.4s;"></div>
     </div>`:'<div style="height:6px;background:rgba(255,255,255,0.1);"></div>'}
-  </div>
-
-
-
+  </div>`;
+  return _top+`
   <div class="section-header"><span class="section-title">${state.matches.filter(m=>!m.completedAt).length>0?'Live Matches':'Matches'}</span><div style="display:flex;gap:6px;">${matchCollapseBtn()}<button class="btn btn-sm btn-gold" onclick="openMatchModal(null)">+ Match</button></div></div>
   ${state.matches.length===0?`<div class="empty-state">No matches yet. Tap + Match to begin.</div>`:''}
   ${renderGroupedMatches()}`;
@@ -1885,7 +1935,7 @@ function matchHeader(m,i,o){
     (collapsed?'':'<div class="mh-actions">'+
       (o.canScore?btn('openScorecard('+i+')','✏️ <span>Score</span>','Enter scores',' mh-score'):'')+
       btn('openMatchBetModal('+i+')','💰','Bets')+
-      btn('toggleCountsForTeam('+i+')','🏆','Counts toward team score',m.countsForTeam===false?' mh-off':' mh-on')+
+      btn('toggleCountsForTeam('+i+')','🏆',(scoringMode()==='individual'?'Counts toward standings':'Counts toward team score'),m.countsForTeam===false?' mh-off':' mh-on')+
       btn('toggleComplete('+i+')','✓','Mark complete',m.completedAt?' mh-done':'')+
       btn('openMatchModal('+i+')','✎','Edit match')+
       btn('delMatch('+i+')','✕','Delete match',' mh-del')+
@@ -3344,7 +3394,7 @@ function renderPRow(p,tn){
   </div>`;
 }
 function renderUnassigned(){const a=new Set([...(state.team1.players||[]),...(state.team2.players||[]),...(state.extraTeams||[]).flatMap(t=>t.players||[])]);const ua=state.players.filter(p=>!a.has(p.id));return ua.length?ua.map(p=>renderPRow(p,0)).join(''):`<div class="empty-state" style="padding:12px;">All players assigned.</div>`;}
-function pRecord(pid){let w=0,l=0,h=0;state.matches.forEach(m=>{const i1=(m.team1Players||[]).includes(pid),i2=(m.team2Players||[]).includes(pid);if(!i1&&!i2)return;const r=mResult(m);if(r.winner==='team1'&&i1)w++;else if(r.winner==='team2'&&i2)w++;else if(r.winner==='half')h++;else if(r.winner)l++;});return{w,l,h};}
+function pRecord(pid){let w=0,l=0,h=0;state.matches.forEach(m=>{if(isRollupChild(m))return;const i1=(m.team1Players||[]).includes(pid),i2=(m.team2Players||[]).includes(pid);if(!i1&&!i2)return;const r=mResult(m);if(r.winner==='team1'&&i1)w++;else if(r.winner==='team2'&&i2)w++;else if(r.winner==='half')h++;else if(r.winner)l++;});return{w,l,h};}
 function updateHcpDisplay(el){
   const val=parseFloat(el.value);
   const disp=document.getElementById('p-hdcp-display');
@@ -4320,6 +4370,14 @@ function openSettingsModal(){
   modal=`<div class="modal" onclick="event.stopPropagation()">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;"><div class="modal-title">Settings</div><button class="modal-close" onclick="closeModal()">\u2715</button></div>
     <div class="form-group"><label class="form-label">Event Name</label><input type="text" id="s-ev" value="${state.eventName}"></div>
+    <div class="form-group"><label class="form-label">Overall Scoring</label>
+      <div class="gt-seg" role="group" aria-label="Overall scoring">
+        <button type="button" id="s-mode-team" aria-pressed="${scoringMode()==='team'}" onclick="pickScoringMode('team')">🏆 Team points</button>
+        <button type="button" id="s-mode-individual" aria-pressed="${scoringMode()==='individual'}" onclick="pickScoringMode('individual')">🏌️ Individual wins</button>
+      </div>
+      <input type="hidden" id="s-mode" value="${scoringMode()}">
+      <div id="s-mode-help" style="font-size:11px;color:var(--text-muted);margin-top:6px;line-height:1.4;">${scoringMode()==='individual'?SCORING_HELP.individual:SCORING_HELP.team}</div>
+    </div>
     <div class="form-group"><label class="form-label">Default Holes</label><select id="s-holes"><option value="18" ${state.settings.holes===18?'selected':''}>18</option><option value="9" ${state.settings.holes===9?'selected':''}>9</option></select></div>
     <div class="form-group">
       <label class="form-label">Golf Course API Key <span style="color:var(--text-dim);font-size:9px;">(optional \u2014 unlocks 30k+ courses)</span></label>
@@ -4339,7 +4397,13 @@ function openSettingsModal(){
   </div>`;render();
 }
 function saveThenSearch(){const k=(document.getElementById('s-key')||{}).value||'';if(k)state.apiKey=k.trim();save();openCourseSearch(true);}
-function saveSettings(){mutate(()=>{state.eventName=document.getElementById('s-ev').value||state.eventName;state.settings.holes=parseInt(document.getElementById('s-holes').value);const k=document.getElementById('s-key').value.trim();if(k)state.apiKey=k;});modal=null;render();}
+const SCORING_HELP={individual:'Each player earns 1 point per match won (½ for a halve). A team match counts once for each player on it.',team:'Matches won count toward the team totals, like the Ryder Cup.'};
+function pickScoringMode(v){
+  const el=document.getElementById('s-mode');if(el)el.value=v;
+  ['team','individual'].forEach(k=>{const b=document.getElementById('s-mode-'+k);if(b)b.setAttribute('aria-pressed',k===v);});
+  const h=document.getElementById('s-mode-help');if(h)h.textContent=SCORING_HELP[v];
+}
+function saveSettings(){mutate(()=>{const _sm=(document.getElementById('s-mode')||{}).value;if(_sm)state.settings.scoringMode=_sm==='individual'?'individual':'team';state.eventName=document.getElementById('s-ev').value||state.eventName;state.settings.holes=parseInt(document.getElementById('s-holes').value);const k=document.getElementById('s-key').value.trim();if(k)state.apiKey=k;});modal=null;render();}
 
 /* \u2550\u2550\u2550 MISC \u2550\u2550\u2550 */
 function setTab(t){tab=t;render();}
@@ -4781,7 +4845,7 @@ function gtHeroInner(){
   if(st.kind==='books'){
     const days=Math.floor((Date.now()-gtDt(st.first))/864e5);
     return '<div class="gt-books"><div class="gt-big">In the books</div><div class="gt-books-sub">Trip started '+gtEsc(gtFmtShort(gtDt(st.first)))+', '+days+' days ago.</div>'+
-      '<div class="gt-stats"><div><b>'+gtTees().length+'</b><span>rounds</span></div><div><b>'+t.photos.length+'</b><span>photos</span></div><div><b>'+t.messages.length+'</b><span>posts</span></div><div><b>'+teamPts(1)+'–'+teamPts(2)+'</b><span>cup</span></div></div></div>';
+      '<div class="gt-stats"><div><b>'+gtTees().length+'</b><span>rounds</span></div><div><b>'+t.photos.length+'</b><span>photos</span></div><div><b>'+t.messages.length+'</b><span>posts</span></div>'+(scoringMode()==='individual'?(()=>{const top=playerStandings()[0];return '<div><b>'+(top&&top.pts>0?gtEsc(top.p.name.split(' ')[0]):'—')+'</b><span>leader</span></div>';})():'<div><b>'+teamPts(1)+'–'+teamPts(2)+'</b><span>cup</span></div>')+'</div></div>';
   }
   let ms=Math.max(0,st.target-Date.now());
   const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);const s=Math.floor((ms-m*6e4)/1000);
