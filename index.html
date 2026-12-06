@@ -136,6 +136,148 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .team-card{background:#fff;border-radius:var(--radius-lg);padding:14px;border:2px solid transparent;}
 .team-card.t1{border-color:rgba(0,39,76,0.3);}
 .team-card.t2{border-color:rgba(255,203,5,0.5);}
+
+/* ── GOLF TRIP ── */
+.gt-hero{background:var(--blue);color:#fff;border-radius:var(--radius-lg);margin:12px;padding:16px;border-bottom:4px solid var(--maize);box-shadow:0 4px 14px rgba(0,39,76,0.25);position:relative;overflow:hidden;}
+.gt-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.03) 40px 80px);pointer-events:none;}
+.gt-hero>*{position:relative;}
+.gt-hero-kicker{font-size:10px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:var(--maize);}
+.gt-hero-title{font-size:24px;font-weight:900;line-height:1.1;margin-top:2px;overflow-wrap:anywhere;}
+.gt-hero-where{font-size:13px;color:rgba(255,255,255,.78);margin-top:6px;line-height:1.45;}
+.gt-hero-where b{color:var(--maize);}
+.gt-hero-edit{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.3);flex-shrink:0;}
+.gt-cd-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.75);margin-bottom:6px;}
+.gt-cd-label b{color:#fff;}
+.gt-cd{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:2px solid var(--maize);border-radius:8px;overflow:hidden;}
+.gt-cd .h{background:var(--blue-mid);color:#fff;text-align:center;font-size:10px;font-weight:bold;letter-spacing:.8px;text-transform:uppercase;padding:4px 2px;border-right:1px solid rgba(255,255,255,.15);}
+.gt-cd .v{text-align:center;color:var(--blue);font-weight:900;font-size:34px;line-height:1;padding:10px 2px 8px;border-right:1px solid rgba(0,39,76,.12);font-variant-numeric:tabular-nums;}
+.gt-cd .h:nth-child(4),.gt-cd .v:nth-child(8){border-right:0;}
+.gt-cd .v.circle span{display:inline-block;padding:0 .18em;border:2.5px solid #C0392B;border-radius:50%;}
+.gt-books{background:#fff;color:var(--blue);border:2px solid var(--maize);border-radius:8px;padding:12px 14px;}
+.gt-big{font-size:20px;font-weight:900;}
+.gt-books-sub{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.gt-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;border-top:1px solid var(--border);}
+.gt-stats div{text-align:center;padding:8px 2px 0;border-right:1px solid var(--border);}
+.gt-stats div:last-child{border-right:0;}
+.gt-stats b{display:block;font-size:18px;line-height:1;}
+.gt-stats span{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;}
+.gt-on-blue{color:#fff!important;border-color:rgba(255,255,255,.35)!important;}
+.gt-rounds{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 4px;}
+.gt-round{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:10px 11px;box-shadow:0 1px 4px rgba(0,39,76,.06);}
+.gt-round.next{border:2px solid var(--maize);box-shadow:0 0 0 3px rgba(255,203,5,.25);}
+.gt-round-no{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim);}
+.gt-flag{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:var(--maize);font-size:11px;}
+.gt-round-name{font-size:15px;font-weight:bold;margin:6px 0 2px;line-height:1.2;}
+.gt-round-when{font-size:12px;color:var(--text-muted);}
+.gt-round-status{margin-top:6px;font-size:12px;font-weight:bold;color:var(--green);font-variant-numeric:tabular-nums;}
+.gt-round-status.past{color:var(--text-dim);}
+.gt-day{padding:8px 0;}
+.gt-day+.gt-day{border-top:1px dashed var(--border);}
+.gt-day-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:bold;margin:2px 0 6px;}
+.gt-day-n{font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;background:var(--maize);color:var(--blue);padding:2px 8px;border-radius:20px;}
+.gt-ev{display:grid;grid-template-columns:62px 16px minmax(0,1fr) auto;gap:8px;align-items:start;padding:6px 0;}
+.gt-ev-t{font-weight:bold;font-size:13px;text-align:right;padding-top:1px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.gt-ev-dot{width:12px;height:12px;border-radius:50%;margin:3px auto 0;border:2px solid var(--blue);background:#fff;}
+.gt-ev.tee .gt-ev-dot{background:var(--blue);}
+.gt-ev.flight .gt-ev-dot{background:var(--maize);border-color:var(--maize-dark);border-radius:2px;transform:rotate(45deg) scale(.85);}
+.gt-ev.custom .gt-ev-dot{border-color:var(--maize-dark);}
+.gt-ev-ttl{font-weight:bold;font-size:14px;}
+.gt-ev-sub{font-size:12px;color:var(--text-muted);}
+.gt-ev-note{font-size:12px;color:var(--blue);margin-top:2px;line-height:1.4;}
+.gt-ev.past{opacity:.6;}
+.gt-x{background:none;border:0;color:var(--text-dim);cursor:pointer;font-size:13px;padding:4px 6px;border-radius:6px;min-width:28px;min-height:28px;}
+.gt-x:hover{color:#C0392B;background:rgba(192,57,43,.08);}
+.gt-links{list-style:none;margin:0;padding:0;}
+.gt-links li{border-bottom:1px solid var(--border);}
+.gt-links li:last-child{border-bottom:0;}
+.gt-links a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;text-decoration:none;font-weight:bold;color:var(--blue);font-size:14px;}
+.gt-links small{font-weight:normal;color:var(--text-dim);}
+.gt-wx{display:grid;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.gt-wx>div{text-align:center;padding:8px 2px;border-right:1px solid var(--border);}
+.gt-wx>div:last-child{border-right:0;}
+.gt-wx .d{font-size:11px;font-weight:bold;color:var(--text-dim);}
+.gt-wx .i{font-size:20px;margin:2px 0;}
+.gt-wx .tmp{font-weight:bold;font-size:13px;}
+.gt-wx .tmp span{color:var(--text-dim);font-weight:normal;}
+.gt-seg{display:flex;border:1.5px solid rgba(0,39,76,.2);border-radius:var(--radius);overflow:hidden;}
+.gt-seg button{flex:1;background:#fff;border:0;border-right:1px solid rgba(0,39,76,.15);padding:10px 4px;font-size:12px;font-weight:bold;color:var(--blue);cursor:pointer;font-family:Arial,sans-serif;}
+.gt-seg button:last-child{border-right:0;}
+.gt-seg button[aria-pressed="true"]{background:var(--maize);}
+.gt-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.gt-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(0,39,76,.2);background:#fff;border-radius:20px;padding:4px 12px 4px 4px;cursor:pointer;font-weight:bold;font-size:13px;color:var(--blue);font-family:Arial,sans-serif;min-height:36px;}
+.gt-chip[aria-pressed="true"]{background:var(--maize);border-color:var(--maize);}
+.gt-chip .gt-meta{font-weight:normal;font-size:11px;opacity:.75;}
+.gt-chk{padding:4px 12px;}
+.gt-chk input{width:16px;height:16px;padding:0;accent-color:var(--blue);-webkit-appearance:checkbox;appearance:auto;}
+.gt-av{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-weight:bold;font-size:11px;flex-shrink:0;border:1.5px solid rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(0,39,76,.15);}
+.gt-av.lg{width:36px;height:36px;font-size:13px;}
+.gt-progress{height:10px;border-radius:10px;background:rgba(0,39,76,.08);overflow:hidden;}
+.gt-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-light));border-right:3px solid var(--maize);transition:width .3s;}
+.gt-cat-h{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:var(--maize);font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;padding:9px 14px;}
+.gt-cat-h span:last-child{color:#fff;}
+.gt-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(0,39,76,.07);}
+.gt-item:last-child{border-bottom:0;}
+.gt-item label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0;font-size:14px;}
+.gt-item input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;}
+.gt-box{width:22px;height:22px;border-radius:5px;border:2px solid var(--blue);display:grid;place-items:center;flex-shrink:0;background:#fff;}
+.gt-item input:checked+.gt-box{background:var(--blue);}
+.gt-item input:checked+.gt-box::after{content:"";width:6px;height:11px;border:solid var(--maize);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);}
+.gt-item input:focus-visible+.gt-box{outline:2px solid var(--maize);outline-offset:2px;}
+.gt-item input:checked~.gt-nm{text-decoration:line-through;color:var(--text-dim);}
+.gt-msg{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:14px;border-bottom:1px solid var(--border);}
+.gt-msg:last-child{border-bottom:0;}
+.gt-msg.pinned{background:rgba(255,203,5,.1);border-left:4px solid var(--maize);}
+.gt-who{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;}
+.gt-who b{font-size:14px;}
+.gt-who time{font-size:11px;color:var(--text-dim);}
+.gt-pin{font-size:11px;font-weight:bold;color:var(--maize-dark);}
+.gt-txt{font-size:15px;line-height:1.45;margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;}
+.gt-reacts{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.gt-react{border:1.5px solid rgba(0,39,76,.15);background:#fff;border-radius:20px;padding:2px 9px;cursor:pointer;font-size:13px;display:inline-flex;gap:4px;align-items:center;min-height:30px;color:var(--blue);}
+.gt-react[aria-pressed="true"]{border-color:var(--maize-dark);background:rgba(255,203,5,.25);}
+.gt-link{background:none;border:0;color:var(--text-dim);cursor:pointer;font-size:12px;padding:4px 6px;border-radius:6px;font-family:Arial,sans-serif;}
+.gt-link:hover{color:var(--blue);background:rgba(0,39,76,.05);}
+.gt-drop{border:2px dashed rgba(0,39,76,.25);border-radius:var(--radius);padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer;background:rgba(0,39,76,.02);color:var(--blue);}
+.gt-drop.over,.gt-drop:hover{border-color:var(--maize-dark);background:rgba(255,203,5,.08);}
+.gt-thumbs{display:flex;gap:4px;flex-wrap:wrap;max-width:45%;justify-content:flex-end;}
+.gt-thumbs img{width:44px;height:44px;object-fit:cover;border-radius:6px;}
+.gt-gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 12px;}
+.gt-ph{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;padding:0;box-shadow:0 1px 4px rgba(0,39,76,.06);font-family:Arial,sans-serif;color:var(--blue);}
+.gt-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--surface3);}
+.gt-cap{padding:8px 10px 10px;border-top:2px solid var(--maize);}
+.gt-cap b{display:block;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gt-cap span{font-size:11px;color:var(--text-dim);}
+.modal.gt-lb{background:#0d1b2e;border-top-color:var(--maize);padding:12px;}
+.gt-lb-img{position:relative;display:grid;place-items:center;}
+.gt-lb-img img{max-width:100%;max-height:62vh;object-fit:contain;border-radius:6px;}
+.gt-lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,39,76,.8);border:1.5px solid var(--maize);color:var(--maize);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:22px;line-height:1;}
+.gt-lb-nav.prev{left:6px;}.gt-lb-nav.next{right:6px;}
+.gt-lb-cap{color:#fff;text-align:center;padding:10px 4px 2px;}
+.gt-lb-cap b{display:block;font-size:16px;}
+.gt-lb-cap span{font-size:12px;color:rgba(255,255,255,.65);}
+.gt-lb-btn{color:#fff!important;border-color:rgba(255,255,255,.3)!important;}
+.gt-total{display:flex;justify-content:space-between;align-items:flex-end;background:var(--blue);margin:12px;border-radius:var(--radius-lg);padding:14px 16px;border-bottom:4px solid var(--maize);}
+.gt-total-l{font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.65);}
+.gt-total-v{font-size:30px;font-weight:900;color:var(--maize);line-height:1.1;font-variant-numeric:tabular-nums;}
+.gt-settle{list-style:none;margin:0;padding:0;}
+.gt-settle li{display:flex;align-items:center;gap:7px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.gt-settle li:last-child{border-bottom:0;}
+.gt-arrow{color:var(--text-dim);font-size:12px;}
+.gt-amt{margin-left:auto;font-weight:bold;font-size:15px;font-variant-numeric:tabular-nums;}
+.gt-tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;}
+.gt-tbl th,.gt-tbl td{padding:8px 4px;border-bottom:1px solid var(--border);text-align:right;}
+.gt-tbl th:first-child,.gt-tbl td:first-child{text-align:left;}
+.gt-tbl th{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim);}
+.gt-tbl tr:last-child td{border-bottom:0;}
+.gt-who-cell{display:flex;align-items:center;gap:6px;font-weight:bold;}
+.gt-pos{color:#1B5E20;font-weight:bold;}.gt-neg{color:#B71C1C;font-weight:bold;}
+.gt-exp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.gt-exp:last-child{border-bottom:0;}
+.gt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--blue);color:#fff;border:2px solid var(--maize);padding:10px 16px;border-radius:var(--radius);z-index:400;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:calc(100vw - 30px);font-size:14px;font-family:Arial,sans-serif;}
+@media (prefers-reduced-motion:reduce){.gt-progress i{transition:none;}}
+.sync-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 14px;font-size:11px;color:var(--text-muted);background:var(--surface2);border-bottom:1px solid var(--border);min-height:30px;}
+.sync-bar:empty{display:none;}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ECC40;margin-right:6px;vertical-align:middle;animation:pulse 2s infinite;}
 </style>
 </head>
 <body>
@@ -931,6 +1073,8 @@ function avgHT(ids){if(!ids||!ids.length)return'\u2014';return(ids.reduce((a,id)
 /* \u2550\u2550\u2550 RENDER \u2550\u2550\u2550 */
 function render(){
   if(!state.roomCode){renderJoinScreen();return;}
+  gtGuardTab();
+  const _gtSnap=gtSnap();
   // Always reroll individual scores to linked team matches on every render
   state.matches.forEach((m,mi)=>{
     if(m.matchType==='individual'&&m.linkedFrom){
@@ -953,7 +1097,7 @@ function render(){
         </div>
       </div>
       <div class="nav-tabs">
-        ${['scoreboard','matches','teams','betting','stats','history'].map(t=>`<div class="nav-tab ${tab===t?'active':''}" onclick="setTab('${t}')">${t[0].toUpperCase()+t.slice(1)}</div>`).join('')}
+        ${gtNavTabs().map(([t,l])=>`<div class="nav-tab ${tab===t?'active':''}" onclick="setTab('${t}')">${l}</div>`).join('')}
       </div>
     </div>
     <div id="sync-bar" class="sync-bar"></div>
@@ -961,18 +1105,19 @@ function render(){
     ${modal?`<div class="modal-overlay" onclick="overlayClick(event)">${injectModalClose(modal)}</div>`:''}
   `;
   renderSyncBar();
+  gtRestore(_gtSnap);
 }
 
 function renderJoinScreen(){
   document.getElementById('app').innerHTML=`
     <div class="join-screen">
       <img src="${LOGO_B64}" alt="The Cup" style="width:180px;height:180px;object-fit:contain;margin-bottom:8px;filter:drop-shadow(0 4px 20px rgba(0,0,0,0.4));">
-      <div style="font-size:11px;color:#fff;font-family:Arial;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;text-shadow:0 1px 4px rgba(0,0,0,0.5);">Ryder Cup Style · Scores · Gambling</div>
+      <div style="font-size:11px;color:#fff;font-family:Arial;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;text-shadow:0 1px 4px rgba(0,0,0,0.5);">Ryder Cup Style · Scores · Gambling · Trips</div>
       <div style="width:100%;max-width:340px;">
         <div class="form-group"><label class="form-label">Event Name</label>
           <input type="text" id="j-event" placeholder="The Cup 2025" style="font-size:15px;text-align:center;"></div>
         <div class="form-group"><label class="form-label">Event Type</label>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
             <div onclick="selectEtype('rydercup')" id="etype-rydercup"
               style="padding:10px 6px;border-radius:var(--radius);border:2px solid #FFCB05;background:#FFCB05;cursor:pointer;text-align:center;transition:all 0.15s;">
               <div style="font-size:20px;margin-bottom:4px;">🏆</div>
@@ -990,6 +1135,12 @@ function renderJoinScreen(){
               <div style="font-size:20px;margin-bottom:4px;">⚔️</div>
               <div style="font-size:11px;font-weight:bold;color:#fff;">Single Match</div>
               <div style="font-size:9px;color:rgba(255,255,255,0.85);">1v1 or 2v2</div>
+            </div>
+            <div onclick="selectEtype('golftrip')" id="etype-golftrip"
+              style="padding:10px 6px;border-radius:var(--radius);border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);cursor:pointer;text-align:center;transition:all 0.15s;">
+              <div style="font-size:20px;margin-bottom:4px;">🧳</div>
+              <div style="font-size:11px;font-weight:bold;color:#fff;">Golf Trip</div>
+              <div style="font-size:9px;color:rgba(255,255,255,0.85);">Itinerary · Packing · Tab</div>
             </div>
           </div>
           <input type="hidden" id="j-etype" value="rydercup">
@@ -1009,6 +1160,7 @@ function renderJoinScreen(){
 }
 
 function renderTab(){
+  if(isTrip()){const g=gtRenderTab();if(g!==null)return g;}
   if(tab==='scoreboard'){
     if(state.eventType==='scramble'){
       // Show team picker only if teams exist with players and user hasn't picked yet
@@ -1033,7 +1185,7 @@ function renderTab(){
 /* \u2550\u2550\u2550 JOIN/CREATE \u2550\u2550\u2550 */
 function selectEtype(type){
   document.getElementById('j-etype').value=type;
-  ['rydercup','scramble','singlematch'].forEach(t=>{
+  ['rydercup','scramble','singlematch','golftrip'].forEach(t=>{
     const el=document.getElementById('etype-'+t);
     if(!el) return;
     if(t===type){
@@ -1075,10 +1227,13 @@ async function createRoom(){
     apiKey:'WBDTXEE7RFRB6N3GDTE2T76D34',roomCode:newCode,isHost:true,myName:'Host',
     eventPassword:'',_completedOpen:false
   };
+  if(state.eventType==='golftrip'){state.trip=gtDefaultTrip();tab='overview';}
   save();
   await pushToCloud();subscribeToRoom(newCode);
   if(state.eventType==='scramble'&&allTeams().filter(t=>t.players&&t.players.length>0).length>0){
     renderTeamPicker();
+  } else if(state.eventType==='golftrip'){
+    _gtEnteredRoom=state.roomCode;tab='overview';gtOpenTripModal();
   } else {
     render();
   }
@@ -4396,6 +4551,593 @@ function useCourseBuilderNow(fs,editIdx){
 
 function editSavedCourse(idx,fs){openCourseBuilder(fs,idx);}
 function deleteSavedCourse(idx){if(!confirm('Delete this course?'))return;mutate(()=>state.savedCourses.splice(idx,1));render();}
+
+
+/* ═══════════════════════════════════════════════════════════
+   GOLF TRIP — itinerary, packing, clubhouse, photos, tab
+   All trip data lives in state.trip and syncs through the room.
+   ═══════════════════════════════════════════════════════════ */
+const GT_PHOTO_BUCKET='trip-photos';
+const GT_TABS=[['overview','Overview'],['scoreboard','Cup'],['teams','Teams'],['packing','Packing'],['clubhouse','Clubhouse'],['photos','Photos'],['ledger','Tab'],['betting','Betting']];
+const GT_ONLY=['overview','packing','clubhouse','photos','ledger'];
+const GT_CATS=['Golf Gear','Apparel & Footwear','Travel & Tech','Course Essentials / First Aid'];
+const GT_REACTS=['⛳','🍻','🏌️','🔥'];
+const GT_COURSES=[
+  {k:'ozarks national',name:'Ozarks National',par:'Par 71',yards:'7,036 yds',by:'Coore & Crenshaw',note:'Big Cedar’s top-ranked course. Firm, rolling fairways and big Ozark views.'},
+  {k:'cliffhangers',name:'Cliffhangers',par:'18-hole par 3',yards:'60–170 yds',by:'Johnny Morris',note:'Par-3 course on the cliffs above Payne’s Valley. Wedges, short irons, and a camera.'},
+  {k:'payne',name:'Payne’s Valley',par:'Par 72 + bonus 19th',yards:'',by:'Tiger Woods / TGR Design',note:'Finishes at the 19th: a waterfall-backed island green built for settling bets.'},
+  {k:'buffalo ridge',name:'Buffalo Ridge',par:'Par 71',yards:'',by:'Tom Fazio',note:'Bison graze alongside the fairways, so keep it in the short grass.'},
+  {k:'top of the rock',name:'Top of the Rock',par:'9-hole par 3',yards:'',by:'Jack Nicklaus',note:'Short par-3 course with sunset views over Table Rock Lake.'},
+  {k:'mountain top',name:'Mountain Top',par:'13-hole par 3',yards:'',by:'Gary Player',note:'Walking-only short course through the Ozark ridges.'}
+];
+let gtPackFor=null, gtPending=[], gtLbIndex=-1, _gtEnteredRoom=null, gtPosting=false;
+
+/* ── helpers ── */
+function isTrip(){return state.eventType==='golftrip';}
+function gtEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function gtUid(){return Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-5);}
+function gtPad(n){return String(n).padStart(2,'0');}
+function gtDt(e){return new Date(e.date+'T'+(e.time||'00:00'));}
+function gtFmtTime(d){return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
+function gtFmtDay(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
+function gtFmtShort(d){return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
+function gtFmtRange(a,b){
+  if(!a) return '';
+  const A=new Date(a+'T12:00'),B=b?new Date(b+'T12:00'):A;
+  const m1=A.toLocaleDateString('en-US',{month:'long'});
+  if(+A===+B) return m1+' '+A.getDate()+', '+A.getFullYear();
+  if(A.getMonth()===B.getMonth()&&A.getFullYear()===B.getFullYear()) return m1+' '+A.getDate()+'–'+B.getDate()+', '+B.getFullYear();
+  return A.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' – '+B.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+function gtMoney(c){return (c/100).toLocaleString('en-US',{style:'currency',currency:'USD'});}
+function gtAgo(ts){
+  const s=(Date.now()-ts)/1000,d=new Date(ts);
+  if(s<60) return 'just now';
+  if(s<3600) return Math.floor(s/60)+'m ago';
+  if(s<86400) return Math.floor(s/3600)+'h ago';
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+gtFmtTime(d);
+}
+function gtCourse(name){const n=String(name||'').toLowerCase().replace(/’/g,"'").replace(/'/g,'');return GT_COURSES.find(c=>n.includes(c.k.replace(/'/g,'')))||null;}
+function gtToast(msg){
+  document.querySelectorAll('.gt-toast').forEach(x=>x.remove());
+  const t=document.createElement('div');t.className='gt-toast';t.setAttribute('role','status');t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),2800);
+}
+function gtIcon(p){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+
+/* ── trip data ── */
+function gtDefaultPacking(){
+  const L={
+    'Golf Gear':['Clubs + travel bag with padded cover','Extra sleeves of balls (3+ dozen)','Divot repair tool','Ball markers','Tees, long and short','Rangefinder (charged)','Golf gloves ×2','Towel + brush'],
+    'Apparel & Footwear':['Golf shoes','Rain jacket & rain pants','Quarter-zip or windshirt','Polos ×4','Golf pants and shorts','Hat or visor','Winter gloves for early tee times','Dinner outfit','Sneakers for off-course'],
+    'Travel & Tech':['ID + boarding pass','Portable charger','Phone charger & cables','Bluetooth cart speaker','GPS watch + charger','Cash for caddie & cart tips','Sunglasses'],
+    'Course Essentials / First Aid':['Sunscreen SPF 50','Ibuprofen','Blister bandages / tape','Bug spray','SPF lip balm','Antacids','Hand warmers','Electrolyte packets','Allergy meds']
+  };
+  const out=[];
+  GT_CATS.forEach(c=>(L[c]||[]).forEach(n=>out.push({id:gtUid(),cat:c,name:n,for:'all',custom:false,checked:{}})));
+  return out;
+}
+function gtDefaultTrip(){return {destination:'',start:'',end:'',events:[],packing:gtDefaultPacking(),messages:[],photos:[],expenses:[]};}
+function gtTrip(){
+  if(!state.trip) state.trip=gtDefaultTrip();
+  const t=state.trip;
+  ['events','packing','messages','photos','expenses'].forEach(k=>{if(!Array.isArray(t[k])) t[k]=[];});
+  return t;
+}
+function gtSorted(){return [...gtTrip().events].sort((a,b)=>gtDt(a)-gtDt(b));}
+function gtTees(){return gtSorted().filter(e=>e.type==='tee');}
+
+/* ── who am I (kept on this device only) ── */
+function gtMeKey(){return 'cup_trip_me_'+(state.roomCode||'');}
+function gtMe(){
+  let id=null;try{id=localStorage.getItem(gtMeKey());}catch(e){}
+  return id&&state.players.some(p=>p.id===id)?id:null;
+}
+function gtSetMe(id){
+  try{localStorage.setItem(gtMeKey(),id);}catch(e){}
+  gtPackFor=id;render();
+}
+function gtName(id){const p=state.players.find(pl=>pl.id===id);return p?p.name:(id||'Someone');}
+function gtFirst(id){return gtName(id).split(' ')[0];}
+function gtTeamColor(pid){const t=allTeams().find(t=>(t.players||[]).includes(pid));return t?t.color:'#00274C';}
+function gtLight(hex){
+  const h=String(hex||'').replace('#','');if(h.length!==6) return false;
+  const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+  return (0.299*r+0.587*g+0.114*b)>165;
+}
+function gtAv(pid,lg){
+  const name=gtName(pid),init=name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2),c=gtTeamColor(pid);
+  return '<span class="gt-av'+(lg?' lg':'')+'" style="background:'+c+';color:'+(gtLight(c)?'#00274C':'#fff')+';" aria-hidden="true">'+gtEsc(init)+'</span>';
+}
+function gtNoPlayers(what){
+  return '<div class="card"><div class="empty-state" style="padding:24px 12px;"><div style="font-size:28px;margin-bottom:6px;">🏌️</div>'+
+    '<b style="display:block;color:var(--blue);font-size:15px;margin-bottom:4px;">Add your golfers first</b>'+
+    what+' uses the players on the Teams tab.<br><button class="btn btn-gold" style="margin-top:12px;" onclick="setTab(\'teams\')">Go to Teams</button></div></div>';
+}
+function gtPlayerChips(sel,act,showCount){
+  return '<div class="gt-chips">'+state.players.map(p=>
+    '<button class="gt-chip" aria-pressed="'+(p.id===sel)+'" onclick="'+act+'(\''+p.id+'\')">'+gtAv(p.id)+gtEsc(p.name.split(' ')[0])+(showCount?' <span class="gt-meta">'+showCount(p.id)+'</span>':'')+'</button>'
+  ).join('')+'</div>';
+}
+
+/* ── keep in-progress typing across live-sync re-renders ── */
+function gtSnap(){
+  const o={};document.querySelectorAll('[data-keep]').forEach(el=>{if(el.id)o[el.id]=el.type==='checkbox'?el.checked:el.value;});
+  const a=document.activeElement;
+  return {o,focus:a&&a.id&&a.hasAttribute('data-keep')?a.id:null,sel:a&&typeof a.selectionStart==='number'?[a.selectionStart,a.selectionEnd]:null};
+}
+function gtRestore(s){
+  if(!s) return;
+  Object.entries(s.o).forEach(([id,v])=>{const el=document.getElementById(id);if(!el)return;if(el.type==='checkbox')el.checked=v;else el.value=v;});
+  if(s.focus){const el=document.getElementById(s.focus);if(el){el.focus();if(s.sel&&el.setSelectionRange){try{el.setSelectionRange(s.sel[0],s.sel[1]);}catch(e){}}}}
+}
+
+/* ── shell hooks ── */
+function gtNavTabs(){
+  if(isTrip()) return GT_TABS;
+  return ['scoreboard','matches','teams','betting','stats','history'].map(t=>[t,t[0].toUpperCase()+t.slice(1)]);
+}
+function gtGuardTab(){
+  if(isTrip()){
+    if(_gtEnteredRoom!==state.roomCode){_gtEnteredRoom=state.roomCode;tab='overview';}
+    if(!GT_TABS.some(t=>t[0]===tab)) tab='overview';
+  } else if(GT_ONLY.includes(tab)) tab='scoreboard';
+}
+function gtRenderTab(){
+  if(tab==='overview') return gtOverview();
+  if(tab==='packing') return gtPacking();
+  if(tab==='clubhouse') return gtClubhouse();
+  if(tab==='photos') return gtPhotos();
+  if(tab==='ledger') return gtLedger();
+  return null;
+}
+
+/* ═══ OVERVIEW ═══ */
+function gtHeroState(){
+  const evs=gtSorted(),now=new Date();
+  if(!evs.length) return {kind:'empty'};
+  const first=evs.find(e=>e.type==='flight')||evs[0],last=evs[evs.length-1];
+  if(now<gtDt(first)) return {kind:'count',target:gtDt(first),label:first.type==='flight'?'Wheels up':'Trip starts',sub:first.type==='flight'?((first.airline||'')+' '+(first.flight||'')).trim():first.title};
+  const nxt=evs.find(e=>gtDt(e)>now);
+  if(nxt) return {kind:'count',target:gtDt(nxt),label:'Up next',sub:nxt.type==='flight'?nxt.title+(nxt.flight?', '+nxt.flight:''):nxt.title};
+  return {kind:'books',first};
+}
+function gtHeroInner(){
+  const st=gtHeroState(),t=gtTrip();
+  if(st.kind==='empty') return '<div class="gt-books"><div class="gt-big">No itinerary yet</div><div class="gt-books-sub">Add a flight or tee time below to start the countdown.</div></div>';
+  if(st.kind==='books'){
+    const days=Math.floor((Date.now()-gtDt(st.first))/864e5);
+    return '<div class="gt-books"><div class="gt-big">In the books</div><div class="gt-books-sub">Trip started '+gtEsc(gtFmtShort(gtDt(st.first)))+', '+days+' days ago.</div>'+
+      '<div class="gt-stats"><div><b>'+gtTees().length+'</b><span>rounds</span></div><div><b>'+t.photos.length+'</b><span>photos</span></div><div><b>'+t.messages.length+'</b><span>posts</span></div><div><b>'+teamPts(1)+'–'+teamPts(2)+'</b><span>cup</span></div></div></div>';
+  }
+  let ms=Math.max(0,st.target-Date.now());
+  const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);const s=Math.floor((ms-m*6e4)/1000);
+  return '<div class="gt-cd-label"><span><b>'+gtEsc(st.label)+'</b> '+gtEsc(st.sub)+'</span><span>'+gtEsc(gtFmtShort(st.target))+', '+gtEsc(gtFmtTime(st.target))+'</span></div>'+
+    '<div class="gt-cd" role="timer" aria-label="'+d+' days '+h+' hours '+m+' minutes until '+gtEsc(st.label)+'">'+
+      '<div class="h">Days</div><div class="h">Hrs</div><div class="h">Min</div><div class="h">Sec</div>'+
+      '<div class="v'+(d===0?' circle':'')+'"><span>'+d+'</span></div><div class="v">'+gtPad(h)+'</div><div class="v">'+gtPad(m)+'</div><div class="v">'+gtPad(s)+'</div>'+
+    '</div>';
+}
+function gtMiniCd(target){
+  const ms=target-Date.now();if(ms<=0) return null;
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  return d?'Tees off in '+d+'d '+h+'h':h?'Tees off in '+h+'h '+m+'m':'Tees off in '+m+'m';
+}
+function gtOverview(){
+  const t=gtTrip(),evs=gtSorted(),tl=gtTees(),now=Date.now();
+  const nextTee=tl.find(e=>gtDt(e)>now);
+  const names=state.players.map(p=>p.name.split(' ')[0]);
+  const withLine=names.length?'With '+(names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names[0]):'';
+  const hero='<section class="gt-hero">'+
+    '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">'+
+      '<div style="min-width:0;"><div class="gt-hero-kicker">🧳 Golf Trip</div><div class="gt-hero-title">'+gtEsc(state.eventName)+'</div>'+
+      '<div class="gt-hero-where">'+(t.destination?'<b>'+gtEsc(t.destination)+'</b>':'<span style="opacity:.7">No destination yet</span>')+
+        (t.start?'<br>'+gtEsc(gtFmtRange(t.start,t.end)):'')+(withLine?'<br>'+gtEsc(withLine):'')+'</div></div>'+
+      '<button class="btn btn-sm gt-hero-edit" onclick="gtOpenTripModal()">Edit</button>'+
+    '</div>'+
+    '<div id="gt-cd" style="margin-top:14px;">'+gtHeroInner()+'</div>'+
+  '</section>';
+  const setup=(!t.destination||!t.start)?'<div class="info-box" style="margin:8px 12px;display:flex;align-items:center;gap:10px;"><span style="font-size:18px;">📍</span><div style="flex:1;">Add the destination and dates so everyone knows where and when.</div><button class="btn btn-sm btn-gold" onclick="gtOpenTripModal()">Set up</button></div>':'';
+  const rounds=tl.length?'<div class="section-header"><span class="section-title">Rounds</span><button class="btn btn-sm btn-ghost gt-on-blue" onclick="setTab(\'scoreboard\')">The Cup →</button></div>'+
+    '<div class="gt-rounds">'+tl.map((e,i)=>{
+      const c=gtCourse(e.title),d=gtDt(e),past=+d<=now;
+      return '<article class="gt-round'+(nextTee&&nextTee.id===e.id?' next':'')+'">'+
+        '<div class="gt-round-no"><span>Round '+(i+1)+'</span><span class="gt-flag">'+(i+1)+'</span></div>'+
+        '<div class="gt-round-name">'+gtEsc(e.title)+'</div>'+
+        '<div class="gt-round-when">'+gtEsc(gtFmtShort(d))+', '+gtEsc(gtFmtTime(d))+(c?'<br>'+gtEsc(c.par):'')+'</div>'+
+        '<div class="gt-round-status'+(past?' past':'')+'"'+(past?'':' data-mini="'+(+d)+'"')+'>'+(past?'Played ✓':gtEsc(gtMiniCd(+d)))+'</div>'+
+      '</article>';
+    }).join('')+'</div>':'';
+  const days={};evs.forEach(e=>(days[e.date]=days[e.date]||[]).push(e));
+  const keys=Object.keys(days).sort();
+  const startDay=new Date((t.start||keys[0])+'T12:00');
+  const timeline=keys.length?keys.map(k=>{
+    const dd=new Date(k+'T12:00'),n=Math.round((dd-startDay)/864e5)+1;
+    return '<div class="gt-day"><div class="gt-day-h"><span>'+gtEsc(gtFmtDay(dd))+'</span>'+(n>=1?'<span class="gt-day-n">Day '+n+'</span>':'')+'</div>'+days[k].map(gtEvRow).join('')+'</div>';
+  }).join(''):'<div class="empty-state" style="padding:24px 12px;">Nothing scheduled yet.<br>Add flights, tee times, and dinners to build the itinerary.</div>';
+  return hero+setup+rounds+
+    '<div class="section-header"><span class="section-title">Itinerary</span><button class="btn btn-sm btn-gold" onclick="gtOpenEventModal()">+ Add</button></div>'+
+    '<div class="card" style="padding:6px 14px;">'+timeline+'</div>'+
+    gtResortCard()+gtWeatherCard();
+}
+function gtEvRow(e){
+  const d=gtDt(e),past=+d<Date.now();
+  let sub='',note=e.note?'<div class="gt-ev-note">'+gtEsc(e.note)+'</div>':'';
+  if(e.type==='flight') sub=gtEsc(e.airline||'Flight')+' '+gtEsc(e.flight||'');
+  if(e.type==='tee'){
+    const c=gtCourse(e.title);
+    sub=c?gtEsc(c.par)+(c.yards?', '+gtEsc(c.yards):'')+' · '+gtEsc(c.by):'Tee time';
+    if(c) note='<div class="gt-ev-note">'+gtEsc(c.note)+(e.note?' '+gtEsc(e.note):'')+'</div>';
+  }
+  return '<div class="gt-ev '+gtEsc(e.type)+(past?' past':'')+'">'+
+    '<div class="gt-ev-t">'+gtEsc(gtFmtTime(d))+'</div><div class="gt-ev-dot" aria-hidden="true"></div>'+
+    '<div style="min-width:0;"><div class="gt-ev-ttl">'+(e.type==='tee'?'⛳ ':e.type==='flight'?'✈️ ':'')+gtEsc(e.title)+'</div>'+(sub?'<div class="gt-ev-sub">'+sub+'</div>':'')+note+'</div>'+
+    '<button class="gt-x" onclick="gtDelEvent(\''+gtEsc(e.id)+'\')" aria-label="Remove '+gtEsc(e.title)+'">✕</button>'+
+  '</div>';
+}
+function gtResortCard(){
+  const t=gtTrip(),dest=t.destination||'';
+  if(/big cedar/i.test(dest+' '+state.eventName)){
+    return '<div class="card"><div class="card-title" style="display:flex;justify-content:space-between;align-items:center;"><span>Big Cedar Lodge</span><span class="badge" style="background:var(--maize);color:var(--blue);font-weight:bold;">Ridgedale, MO</span></div>'+
+      '<div style="font-size:13px;color:var(--text-muted);margin:-4px 0 6px;">Johnny Morris’s wilderness resort on Table Rock Lake, south of Branson.</div>'+
+      '<ul class="gt-links">'+
+        '<li><a href="https://bigcedar.com/" target="_blank" rel="noopener">Resort home <small>bigcedar.com</small></a></li>'+
+        '<li><a href="https://bigcedar.com/golf/" target="_blank" rel="noopener">Golf, caddies & tee sheets <small>Golf</small></a></li>'+
+        '<li><a href="https://www.google.com/maps/search/?api=1&query=Big+Cedar+Lodge+Ridgedale+MO" target="_blank" rel="noopener">Directions <small>Maps</small></a></li>'+
+      '</ul></div>';
+  }
+  if(!dest) return '';
+  return '<div class="card"><div class="card-title">Destination</div><div style="font-weight:bold;margin-bottom:4px;">'+gtEsc(dest)+'</div>'+
+    '<ul class="gt-links"><li><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(dest)+'" target="_blank" rel="noopener">Directions <small>Maps</small></a></li></ul></div>';
+}
+function gtWeatherCard(){
+  const t=gtTrip();if(!t.start) return '';
+  const dest=t.destination||'';
+  const ozarks=/big cedar|ozark|branson|ridgedale|missouri/i.test(dest+' '+state.eventName);
+  const q=encodeURIComponent('weather '+(dest||state.eventName));
+  if(!ozarks) return '<div class="card"><div class="card-title">Weather</div><div style="font-size:13px;color:var(--text-muted);">Check the forecast about a week out. <a href="https://www.google.com/search?q='+q+'" target="_blank" rel="noopener" style="color:var(--blue);font-weight:bold;">Forecast for '+gtEsc(dest||'the trip')+'</a></div></div>';
+  const start=new Date(t.start+'T12:00');
+  const end=t.end?new Date(t.end+'T12:00'):start;
+  const n=Math.min(5,Math.max(1,Math.round((end-start)/864e5)+1));
+  const m=start.getMonth();
+  const typ=[[47,26],[52,29],[61,37],[70,46],[77,55],[85,63],[89,67],[89,66],[81,58],[71,47],[59,37],[49,29]][m];
+  const cells=Array.from({length:n},(_,i)=>{const d=new Date(+start+i*864e5);
+    return '<div><div class="d">'+gtEsc(d.toLocaleDateString('en-US',{weekday:'short',day:'numeric'}))+'</div><div class="i" aria-hidden="true">🌤️</div><div class="tmp">'+typ[0]+'° <span>'+typ[1]+'°</span></div></div>';}).join('');
+  return '<div class="card"><div class="card-title">Ozarks weather</div><div class="gt-wx" style="grid-template-columns:repeat('+n+',1fr);">'+cells+'</div>'+
+    '<div style="font-size:12px;color:var(--text-muted);margin-top:8px;">Typical highs and lows near Branson for that month, not a live forecast. Ozark storms roll in fast, so pack rain gear. '+
+    '<a href="https://forecast.weather.gov/MapClick.php?lat=36.53&lon=-93.27" target="_blank" rel="noopener" style="color:var(--blue);font-weight:bold;">Live NWS forecast</a></div></div>';
+}
+
+/* ── trip details + events ── */
+function gtOpenTripModal(){
+  const t=gtTrip();
+  modal='<div class="modal" onclick="event.stopPropagation()">'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;border-bottom:2px solid var(--maize);padding-bottom:10px;"><div class="modal-title">Trip Details</div><button class="modal-close" onclick="closeModal()">✕</button></div>'+
+    '<div class="form-group"><label class="form-label" for="gt-tn">Trip name</label><input type="text" id="gt-tn" data-keep maxlength="60" value="'+gtEsc(state.eventName)+'"></div>'+
+    '<div class="form-group"><label class="form-label" for="gt-td">Destination or resort</label><input type="text" id="gt-td" data-keep maxlength="80" placeholder="Big Cedar Lodge, Ridgedale, MO" value="'+gtEsc(t.destination)+'"></div>'+
+    '<div class="grid-2"><div class="form-group"><label class="form-label" for="gt-ts">Start</label><input type="date" id="gt-ts" data-keep value="'+gtEsc(t.start)+'"></div>'+
+    '<div class="form-group"><label class="form-label" for="gt-te">End</label><input type="date" id="gt-te" data-keep value="'+gtEsc(t.end)+'"></div></div>'+
+    '<div id="gt-terr" style="color:#B71C1C;font-size:12px;min-height:16px;margin-bottom:6px;"></div>'+
+    '<button class="btn btn-gold w-full" onclick="gtSaveTrip()">Save Trip</button>'+
+  '</div>';
+  render();
+}
+function gtSaveTrip(){
+  const v=id=>(document.getElementById(id)||{}).value||'';
+  const name=v('gt-tn').trim(),dest=v('gt-td').trim(),s=v('gt-ts'),e=v('gt-te');
+  if(s&&e&&e<s){document.getElementById('gt-terr').textContent='End date needs to be on or after the start date.';return;}
+  mutate(()=>{const t=gtTrip();if(name)state.eventName=name;t.destination=dest;t.start=s;t.end=e||s;});
+  modal=null;render();gtToast('Trip details saved.');
+}
+function gtOpenEventModal(){
+  const t=gtTrip();
+  modal='<div class="modal" onclick="event.stopPropagation()">'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;border-bottom:2px solid var(--maize);padding-bottom:10px;"><div class="modal-title">Add to Itinerary</div><button class="modal-close" onclick="closeModal()">✕</button></div>'+
+    '<div class="form-group"><label class="form-label">Type</label><div class="gt-seg" role="group" aria-label="Event type">'+
+      [['tee','⛳ Tee time'],['flight','✈️ Flight'],['custom','🍽️ Dinner / Other']].map(([k,l],i)=>'<button type="button" data-et="'+k+'" aria-pressed="'+(i===0)+'" onclick="gtEvType(\''+k+'\')">'+l+'</button>').join('')+
+    '</div><input type="hidden" id="gt-et" value="tee"></div>'+
+    '<div class="form-group"><label class="form-label" id="gt-ett-l" for="gt-ett">Course</label><input type="text" id="gt-ett" data-keep maxlength="80" list="gt-course-list" placeholder="Ozarks National">'+
+      '<datalist id="gt-course-list">'+GT_COURSES.map(c=>'<option value="'+gtEsc(c.name)+'">').join('')+'</datalist></div>'+
+    '<div class="form-group" id="gt-fl-wrap" style="display:none;"><label class="form-label">Airline & flight number</label><div class="grid-2"><input type="text" id="gt-eta" data-keep placeholder="American Airlines"><input type="text" id="gt-etf" data-keep placeholder="AA3488"></div></div>'+
+    '<div class="grid-2"><div class="form-group"><label class="form-label" for="gt-etd">Date</label><input type="date" id="gt-etd" data-keep value="'+gtEsc(t.start||'')+'"></div>'+
+    '<div class="form-group"><label class="form-label" for="gt-etm">Time</label><input type="time" id="gt-etm" data-keep value="10:00"></div></div>'+
+    '<div class="form-group"><label class="form-label" for="gt-etn">Notes</label><input type="text" id="gt-etn" data-keep maxlength="200" placeholder="Reservation for 4, cart path only, etc."></div>'+
+    '<div id="gt-eterr" style="color:#B71C1C;font-size:12px;min-height:16px;margin-bottom:6px;"></div>'+
+    '<button class="btn btn-gold w-full" onclick="gtSaveEvent()">Add to Itinerary</button>'+
+  '</div>';
+  render();
+}
+function gtEvType(k){
+  const et=document.getElementById('gt-et');if(!et) return;et.value=k;
+  document.querySelectorAll('[data-et]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.et===k));
+  document.getElementById('gt-fl-wrap').style.display=k==='flight'?'':'none';
+  const l=document.getElementById('gt-ett-l'),i=document.getElementById('gt-ett');
+  l.textContent=k==='tee'?'Course':k==='flight'?'Leg':'What’s happening';
+  i.placeholder=k==='tee'?'Ozarks National':k==='flight'?'Outbound flight':'Dinner at Osage';
+  if(k==='tee') i.setAttribute('list','gt-course-list'); else i.removeAttribute('list');
+  document.getElementById('gt-etm').value=k==='tee'?'10:00':k==='flight'?'08:00':'19:00';
+}
+function gtSaveEvent(){
+  const v=id=>((document.getElementById(id)||{}).value||'').trim();
+  const type=v('gt-et')||'tee',title=v('gt-ett'),date=v('gt-etd'),time=v('gt-etm');
+  const err=document.getElementById('gt-eterr');
+  if(!title){err.textContent=type==='tee'?'Enter the course.':'Give it a name.';return;}
+  if(!date||!time){err.textContent='Pick a date and time.';return;}
+  const ev={id:gtUid(),type,title,date,time,note:v('gt-etn')};
+  if(type==='flight'){ev.airline=v('gt-eta');ev.flight=v('gt-etf').toUpperCase();}
+  mutate(()=>{gtTrip().events.push(ev);});
+  modal=null;render();gtToast('Added '+title+'.');
+}
+function gtDelEvent(id){
+  const e=gtTrip().events.find(x=>x.id===id);if(!e) return;
+  if(!confirm('Remove '+e.title+' from the itinerary?')) return;
+  mutate(()=>{const t=gtTrip();t.events=t.events.filter(x=>x.id!==id);});render();
+}
+
+/* ═══ PACKING ═══ */
+function gtPacking(){
+  if(!state.players.length) return '<div class="section-header"><span class="section-title">Packing List</span></div>'+gtNoPlayers('The packing list');
+  const t=gtTrip();
+  let p=gtPackFor&&state.players.some(pl=>pl.id===gtPackFor)?gtPackFor:(gtMe()||state.players[0].id);
+  gtPackFor=p;
+  const mineFor=(it,q)=>it.for==='all'||it.for===q;
+  const count=q=>{const its=t.packing.filter(it=>mineFor(it,q));return its.filter(it=>it.checked&&it.checked[q]).length+'/'+its.length;};
+  const its=t.packing.filter(it=>mineFor(it,p));
+  const done=its.filter(it=>it.checked&&it.checked[p]).length;
+  const pct=its.length?Math.round(done/its.length*100):0;
+  const cats=GT_CATS.map(c=>{
+    const ci=its.filter(it=>it.cat===c),cd=ci.filter(it=>it.checked&&it.checked[p]).length;
+    return '<div class="card" style="padding:0;overflow:hidden;"><div class="gt-cat-h"><span>'+gtEsc(c)+'</span><span>'+cd+'/'+ci.length+'</span></div><div style="padding:2px 14px;">'+
+      (ci.length?ci.map(it=>'<div class="gt-item"><label><input type="checkbox" onchange="gtTogglePack(\''+gtEsc(it.id)+'\',this.checked)"'+(it.checked&&it.checked[p]?' checked':'')+'><span class="gt-box" aria-hidden="true"></span><span class="gt-nm">'+gtEsc(it.name)+'</span></label>'+
+        (it.for!=='all'?'<span class="badge" style="background:rgba(255,203,5,.3);color:var(--blue);font-weight:bold;flex-shrink:0;">Only '+gtEsc(gtFirst(it.for))+'</span>':'')+
+        (it.custom?'<button class="gt-x" onclick="gtDelItem(\''+gtEsc(it.id)+'\')" aria-label="Remove '+gtEsc(it.name)+'">✕</button>':'')+'</div>').join(''):'<div class="empty-state" style="padding:12px;">Nothing here yet.</div>')+
+    '</div></div>';
+  }).join('');
+  return '<div class="section-header"><span class="section-title">Packing List</span><span style="font-size:11px;color:rgba(255,255,255,.75);">Everyone gets their own checklist</span></div>'+
+    '<div class="card">'+
+      '<div class="form-label">Packing for</div>'+gtPlayerChips(p,'gtSetPackFor',count)+
+      '<div style="display:flex;justify-content:space-between;margin:14px 0 6px;font-weight:bold;font-size:14px;"><span>'+gtEsc(gtName(p))+'</span><span>'+pct+'% packed</span></div>'+
+      '<div class="gt-progress" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+
+      '<div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">'+
+        '<div class="form-group" style="margin-bottom:8px;"><label class="form-label" for="gt-pi">Add an item</label><input type="text" id="gt-pi" data-keep maxlength="80" placeholder="e.g. Lucky ball marker" onkeydown="if(event.key===\'Enter\')gtAddItem()"></div>'+
+        '<div class="grid-2" style="margin-bottom:8px;"><select id="gt-pc" data-keep aria-label="Category">'+GT_CATS.map(c=>'<option>'+gtEsc(c)+'</option>').join('')+'</select>'+
+        '<select id="gt-pf" data-keep aria-label="For"><option value="all">Everyone</option>'+state.players.map(q=>'<option value="'+q.id+'">Only '+gtEsc(q.name.split(' ')[0])+'</option>').join('')+'</select></div>'+
+        '<button class="btn btn-gold w-full" onclick="gtAddItem()">Add Item</button>'+
+      '</div>'+
+    '</div>'+cats;
+}
+function gtSetPackFor(id){gtPackFor=id;render();}
+function gtTogglePack(id,on){
+  const p=gtPackFor;if(!p) return;
+  mutate(()=>{const it=gtTrip().packing.find(x=>x.id===id);if(!it)return;it.checked=it.checked||{};if(on)it.checked[p]=true;else delete it.checked[p];});
+  render();
+}
+function gtAddItem(){
+  const el=document.getElementById('gt-pi');const name=(el&&el.value||'').trim();if(!name){if(el)el.focus();return;}
+  const cat=document.getElementById('gt-pc').value,f=document.getElementById('gt-pf').value;
+  mutate(()=>{gtTrip().packing.push({id:gtUid(),cat,name,for:f,custom:true,checked:{}});});
+  el.value='';render();gtToast('Added “'+name+'”.');
+  const n=document.getElementById('gt-pi');if(n)n.focus();
+}
+function gtDelItem(id){
+  if(!confirm('Remove this item from the list?')) return;
+  mutate(()=>{const t=gtTrip();t.packing=t.packing.filter(x=>x.id!==id);});render();
+}
+
+/* ═══ CLUBHOUSE ═══ */
+function gtMsgHTML(m,me){
+  const mine=m.author===me;
+  return '<article class="gt-msg'+(m.pinned?' pinned':'')+'">'+gtAv(m.author,true)+'<div style="min-width:0;">'+
+    '<div class="gt-who"><b>'+gtEsc(gtName(m.author))+'</b><time>'+gtEsc(gtAgo(m.ts))+'</time>'+(m.pinned?'<span class="gt-pin">📌 Pinned</span>':'')+'</div>'+
+    '<div class="gt-txt">'+gtEsc(m.text)+'</div>'+
+    '<div class="gt-reacts">'+GT_REACTS.map(r=>{const who=(m.reactions&&m.reactions[r])||[];
+      return '<button class="gt-react" aria-pressed="'+(me&&who.includes(me))+'" title="'+gtEsc(who.map(gtFirst).join(', ')||'React')+'" onclick="gtReact(\''+gtEsc(m.id)+'\',\''+r+'\')"><span>'+r+'</span>'+(who.length?'<b>'+who.length+'</b>':'')+'</button>';}).join('')+
+      '<span style="flex:1"></span>'+
+      '<button class="gt-link" onclick="gtPin(\''+gtEsc(m.id)+'\')">'+(m.pinned?'Unpin':'Pin')+'</button>'+
+      (mine||state.isHost?'<button class="gt-link" onclick="gtDelMsg(\''+gtEsc(m.id)+'\')">Delete</button>':'')+
+    '</div></div></article>';
+}
+function gtClubhouse(){
+  if(!state.players.length) return '<div class="section-header"><span class="section-title">Clubhouse</span></div>'+gtNoPlayers('The Clubhouse');
+  const t=gtTrip(),me=gtMe();
+  const pins=t.messages.filter(m=>m.pinned).sort((a,b)=>b.ts-a.ts),rest=t.messages.filter(m=>!m.pinned).sort((a,b)=>b.ts-a.ts);
+  const next=gtSorted().find(e=>gtDt(e)>Date.now());
+  return '<div class="section-header"><span class="section-title">Clubhouse</span><span style="font-size:11px;color:rgba(255,255,255,.75);">Logistics & trash talk</span></div>'+
+    (next?'<div class="info-box" style="margin:8px 12px;display:flex;gap:8px;align-items:center;"><span>⏱️</span><div><b>Next on the sheet:</b> '+gtEsc(next.title)+' · '+gtEsc(gtFmtShort(gtDt(next)))+', '+gtEsc(gtFmtTime(gtDt(next)))+'</div></div>':'')+
+    '<div class="card">'+
+      '<div class="form-label">Posting as</div>'+gtPlayerChips(me,'gtSetMe')+
+      (me?'<textarea id="gt-msg" data-keep maxlength="1200" rows="3" style="margin-top:12px;resize:vertical;" placeholder="What’s the word, '+gtEsc(gtFirst(me))+'?" onkeydown="if(event.key===\'Enter\'&&(event.metaKey||event.ctrlKey)){event.preventDefault();gtPost();}"></textarea>'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;">'+
+          '<label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="gt-msgpin" data-keep style="width:18px;height:18px;padding:0;accent-color:var(--blue);-webkit-appearance:checkbox;appearance:auto;"> Pin this post</label>'+
+          '<button class="btn btn-gold" onclick="gtPost()">Post</button></div>'
+      :'<div style="font-size:13px;color:var(--text-muted);margin-top:10px;">Tap your name to start posting. This phone will remember you.</div>')+
+    '</div>'+
+    '<div class="card" style="padding:0;overflow:hidden;">'+(pins.concat(rest).map(m=>gtMsgHTML(m,me)).join('')||'<div class="empty-state"><b style="display:block;color:var(--blue);">Quiet clubhouse</b>Post the first message to get the group talking.</div>')+'</div>';
+}
+function gtPost(){
+  const me=gtMe();if(!me) return;
+  const el=document.getElementById('gt-msg');const text=(el&&el.value||'').trim();if(!text){if(el)el.focus();return;}
+  const pin=!!(document.getElementById('gt-msgpin')||{}).checked;
+  mutate(()=>{gtTrip().messages.push({id:gtUid(),author:me,ts:Date.now(),pinned:pin,text,reactions:{}});});
+  el.value='';const pc=document.getElementById('gt-msgpin');if(pc)pc.checked=false;render();
+}
+function gtReact(id,r){
+  const me=gtMe();if(!me){gtToast('Tap your name under “Posting as” first.');return;}
+  mutate(()=>{const m=gtTrip().messages.find(x=>x.id===id);if(!m)return;m.reactions=m.reactions||{};const a=m.reactions[r]=m.reactions[r]||[];const i=a.indexOf(me);if(i>=0)a.splice(i,1);else a.push(me);});
+  render();
+}
+function gtPin(id){mutate(()=>{const m=gtTrip().messages.find(x=>x.id===id);if(m)m.pinned=!m.pinned;});render();}
+function gtDelMsg(id){if(!confirm('Delete this post?'))return;mutate(()=>{const t=gtTrip();t.messages=t.messages.filter(x=>x.id!==id);});render();}
+
+/* ═══ PHOTOS ═══ */
+function gtPhotoTags(){
+  const set=new Set(gtTees().map(e=>e.title));
+  [...new Set(gtTrip().events.map(e=>e.date))].sort().forEach((d,i)=>set.add('Day '+(i+1)+', '+gtFmtShort(new Date(d+'T12:00'))));
+  set.add('Off the course');return [...set];
+}
+function gtPhotoList(){return [...gtTrip().photos].sort((a,b)=>b.ts-a.ts);}
+function gtPhotos(){
+  const list=gtPhotoList(),me=gtMe();
+  return '<div class="section-header"><span class="section-title">Photo Wall</span><span style="font-size:11px;color:rgba(255,255,255,.75);">'+list.length+' photo'+(list.length===1?'':'s')+'</span></div>'+
+    '<div class="card">'+
+      '<label class="gt-drop" id="gt-drop" for="gt-file" ondragover="event.preventDefault();this.classList.add(\'over\')" ondragleave="this.classList.remove(\'over\')" ondrop="event.preventDefault();this.classList.remove(\'over\');gtTakeFiles(event.dataTransfer.files)">'+
+        '<span style="font-size:28px;" aria-hidden="true">📸</span>'+
+        '<span style="flex:1;min-width:0;"><b>'+(gtPending.length?gtPending.length+' photo'+(gtPending.length>1?'s':'')+' ready':'Choose photos')+'</b><br><span style="font-size:12px;color:var(--text-muted);">Tap to pick from your phone</span></span>'+
+        '<span class="gt-thumbs">'+gtPending.map(p=>'<img src="'+p+'" alt="">').join('')+'</span>'+
+      '</label>'+
+      '<input id="gt-file" type="file" accept="image/*" multiple style="display:none;" onchange="gtTakeFiles(this.files)">'+
+      (gtPending.length?
+        '<div class="form-group" style="margin:12px 0 8px;"><label class="form-label" for="gt-pcap">Caption</label><input type="text" id="gt-pcap" data-keep maxlength="120" placeholder="Greg finds the water on 19"></div>'+
+        '<div class="grid-2" style="margin-bottom:10px;"><select id="gt-ptag" data-keep aria-label="Course or day">'+gtPhotoTags().map(x=>'<option>'+gtEsc(x)+'</option>').join('')+'</select>'+
+        (state.players.length?'<select id="gt-pby" data-keep aria-label="Posted by">'+state.players.map(p=>'<option value="'+p.id+'"'+(p.id===me?' selected':'')+'>'+gtEsc(p.name.split(' ')[0])+'</option>').join('')+'</select>':'<div></div>')+'</div>'+
+        '<div style="display:flex;gap:8px;"><button class="btn btn-ghost" onclick="gtPending=[];render();">Clear</button><button class="btn btn-gold" style="flex:1;" id="gt-post-ph" onclick="gtPostPhotos()"'+(gtPosting?' disabled':'')+'>'+(gtPosting?'<span class="spinner"></span>Uploading…':'Post photo'+(gtPending.length>1?'s':''))+'</button></div>'
+      :'')+
+    '</div>'+
+    (list.length?'<div class="gt-gallery">'+list.map((p,i)=>'<button class="gt-ph" onclick="gtOpenLb('+i+')"><img src="'+gtEsc(p.url||p.src)+'" alt="'+gtEsc(p.caption||'Trip photo')+'" loading="lazy"><div class="gt-cap"><b>'+gtEsc(p.caption||'Untitled')+'</b><span>'+gtEsc(p.tag)+' · '+gtEsc(gtFirst(p.author))+'</span></div></button>').join('')+'</div>'
+      :'<div class="card"><div class="empty-state" style="padding:24px 12px;">No photos yet. Post the first shot from the trip.</div></div>');
+}
+function gtReadImage(file,max,q){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();fr.onerror=()=>rej(new Error('read'));
+    fr.onload=()=>{const img=new Image();img.onerror=()=>rej(new Error('decode'));
+      img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');
+        c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q));};
+      img.src=fr.result;};
+    fr.readAsDataURL(file);
+  });
+}
+function gtShrink(dataUrl,max,q){
+  return new Promise((res,rej)=>{const img=new Image();img.onerror=()=>rej(new Error('decode'));
+    img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q));};
+    img.src=dataUrl;});
+}
+async function gtTakeFiles(files){
+  const imgs=[...(files||[])].filter(f=>f.type.startsWith('image/')).slice(0,8);
+  if(!imgs.length){gtToast('Choose an image file (JPG, PNG, or WebP).');return;}
+  for(const f of imgs){try{gtPending.push(await gtReadImage(f,1600,0.82));}catch(e){gtToast('Couldn’t read '+f.name+'. Try exporting it as a JPG.');}}
+  render();
+}
+async function gtUpload(dataUrl){
+  const blob=await (await fetch(dataUrl)).blob();
+  const path=state.roomCode+'/'+gtUid()+'.jpg';
+  const {error}=await sb.storage.from(GT_PHOTO_BUCKET).upload(path,blob,{contentType:'image/jpeg',upsert:false});
+  if(error) throw error;
+  const {data}=sb.storage.from(GT_PHOTO_BUCKET).getPublicUrl(path);
+  return {url:data.publicUrl,path};
+}
+async function gtPostPhotos(){
+  if(!gtPending.length||gtPosting) return;
+  const v=id=>((document.getElementById(id)||{}).value||'').trim();
+  const caption=v('gt-pcap'),tag=v('gt-ptag')||'Off the course',by=v('gt-pby')||gtMe()||'';
+  gtPosting=true;render();
+  const added=[];let inlineUsed=false;
+  for(let i=0;i<gtPending.length;i++){
+    const src=gtPending[i];
+    const ph={id:gtUid(),caption,tag,author:by,ts:Date.now()+i};
+    try{const up=await gtUpload(src);ph.url=up.url;ph.path=up.path;}
+    catch(e){
+      console.warn('[trip photo] storage upload failed, saving small copy in the room',e);
+      const inl=gtTrip().photos.filter(p=>p.src).length+added.filter(p=>p.src).length;
+      if(inl>=12){gtToast('Photo storage isn’t set up, and the small-copy limit (12) is full.');continue;}
+      ph.src=await gtShrink(src,640,0.6);inlineUsed=true;
+    }
+    added.push(ph);
+  }
+  gtPosting=false;
+  if(added.length) mutate(()=>{gtTrip().photos.push(...added);});
+  gtPending=[];render();
+  if(added.length) gtToast(inlineUsed?'Posted. Photo storage isn’t set up yet, so a smaller copy was saved.':(added.length>1?added.length+' photos posted.':'Photo posted.'));
+}
+function gtOpenLb(i){
+  const list=gtPhotoList();if(!list.length) return;
+  gtLbIndex=(i+list.length)%list.length;const p=list[gtLbIndex],me=gtMe();
+  modal='<div class="modal gt-lb" onclick="event.stopPropagation()">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">'+
+      ((p.author===me||state.isHost)?'<button class="btn btn-sm btn-ghost gt-lb-btn" onclick="gtDelPhoto(\''+gtEsc(p.id)+'\')">Delete</button>':'<span></span>')+
+      '<button class="modal-close" style="background:rgba(255,255,255,.12);color:#fff;" onclick="closeModal()" aria-label="Close">✕</button></div>'+
+    '<div class="gt-lb-img"><img src="'+gtEsc(p.url||p.src)+'" alt="'+gtEsc(p.caption||'Trip photo')+'">'+
+      (list.length>1?'<button class="gt-lb-nav prev" onclick="gtOpenLb('+(gtLbIndex-1)+')" aria-label="Previous photo">‹</button><button class="gt-lb-nav next" onclick="gtOpenLb('+(gtLbIndex+1)+')" aria-label="Next photo">›</button>':'')+
+    '</div>'+
+    '<div class="gt-lb-cap"><b>'+gtEsc(p.caption||'Untitled')+'</b><span>'+gtEsc(p.tag)+' · posted by '+gtEsc(gtName(p.author))+', '+gtEsc(gtAgo(p.ts))+'</span></div>'+
+  '</div>';
+  render();
+}
+function gtDelPhoto(id){
+  if(!confirm('Delete this photo for everyone?')) return;
+  const p=gtTrip().photos.find(x=>x.id===id);
+  if(p&&p.path){sb.storage.from(GT_PHOTO_BUCKET).remove([p.path]).catch(()=>{});}
+  mutate(()=>{const t=gtTrip();t.photos=t.photos.filter(x=>x.id!==id);});
+  modal=null;gtLbIndex=-1;render();gtToast('Photo deleted.');
+}
+
+/* ═══ TAB TRACKER ═══ */
+function gtBalances(){
+  const bal={};state.players.forEach(p=>bal[p.id]={paid:0,share:0});
+  gtTrip().expenses.forEach(x=>{
+    const who=(x.split||[]).filter(id=>bal[id]);if(!who.length) return;
+    if(bal[x.payer]) bal[x.payer].paid+=x.amount;
+    const base=Math.floor(x.amount/who.length);let rem=x.amount-base*who.length;
+    who.forEach(id=>{bal[id].share+=base+(rem>0?1:0);rem--;});
+  });
+  return bal;
+}
+function gtSettle(bal){
+  const cr=[],dr=[];
+  Object.keys(bal).forEach(id=>{const n=bal[id].paid-bal[id].share;if(n>0)cr.push({id,n});else if(n<0)dr.push({id,n:-n});});
+  cr.sort((a,b)=>b.n-a.n);dr.sort((a,b)=>b.n-a.n);
+  const out=[];let i=0,j=0;
+  while(i<dr.length&&j<cr.length){const m=Math.min(dr[i].n,cr[j].n);if(m>0)out.push({from:dr[i].id,to:cr[j].id,amt:m});dr[i].n-=m;cr[j].n-=m;if(!dr[i].n)i++;if(!cr[j].n)j++;}
+  return out;
+}
+function gtLedger(){
+  if(!state.players.length) return '<div class="section-header"><span class="section-title">Trip Tab</span></div>'+gtNoPlayers('The tab tracker');
+  const t=gtTrip(),me=gtMe(),bal=gtBalances(),plan=gtSettle(bal);
+  const total=t.expenses.reduce((s,x)=>s+x.amount,0);
+  const n=state.players.length;
+  return '<div class="gt-total"><div><div class="gt-total-l">Trip total</div><div class="gt-total-v">'+gtMoney(total)+'</div></div>'+
+      '<div style="text-align:right;"><div class="gt-total-l">Per person</div><div style="font-size:18px;font-weight:bold;color:#fff;">'+gtMoney(Math.round(total/n))+'</div></div></div>'+
+    '<div class="section-header"><span class="section-title">Settle Up</span><span style="font-size:11px;color:rgba(255,255,255,.75);">Fewest payments possible</span></div>'+
+    '<div class="card" style="padding:4px 14px;">'+(plan.length?'<ul class="gt-settle">'+plan.map(s=>'<li>'+gtAv(s.from)+'<b>'+gtEsc(gtFirst(s.from))+'</b><span class="gt-arrow">pays</span>'+gtAv(s.to)+'<b>'+gtEsc(gtFirst(s.to))+'</b><span class="gt-amt">'+gtMoney(s.amt)+'</span></li>').join('')+'</ul>'
+      :'<div class="empty-state" style="padding:16px;">Everyone’s square. Nobody owes anybody.</div>')+'</div>'+
+    '<div class="section-header"><span class="section-title">Add an Expense</span></div>'+
+    '<div class="card">'+
+      '<div class="form-group"><label class="form-label" for="gt-xd">What for</label><input type="text" id="gt-xd" data-keep maxlength="80" placeholder="Caddies, Buffalo Ridge"></div>'+
+      '<div class="grid-2"><div class="form-group"><label class="form-label" for="gt-xa">Amount ($)</label><input type="number" id="gt-xa" data-keep min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div>'+
+      '<div class="form-group"><label class="form-label" for="gt-xp">Paid by</label><select id="gt-xp" data-keep>'+state.players.map(p=>'<option value="'+p.id+'"'+(p.id===me?' selected':'')+'>'+gtEsc(p.name.split(' ')[0])+'</option>').join('')+'</select></div></div>'+
+      '<div class="form-label">Split between</div><div class="gt-chips" style="margin-bottom:12px;">'+state.players.map(p=>'<label class="gt-chip gt-chk"><input type="checkbox" id="gt-xs-'+p.id+'" data-keep value="'+p.id+'" checked> '+gtEsc(p.name.split(' ')[0])+'</label>').join('')+'</div>'+
+      '<button class="btn btn-gold w-full" onclick="gtAddExpense()">Add Expense</button>'+
+    '</div>'+
+    '<div class="section-header"><span class="section-title">Balances</span></div>'+
+    '<div class="card" style="padding:6px 12px;"><table class="gt-tbl"><thead><tr><th>Player</th><th>Paid</th><th>Share</th><th>Net</th></tr></thead><tbody>'+
+      state.players.map(p=>{const b=bal[p.id],nn=b.paid-b.share;return '<tr><td><span class="gt-who-cell">'+gtAv(p.id)+gtEsc(p.name.split(' ')[0])+'</span></td><td>'+gtMoney(b.paid)+'</td><td>'+gtMoney(b.share)+'</td><td class="'+(nn>0?'gt-pos':nn<0?'gt-neg':'')+'">'+(nn>0?'+':'')+gtMoney(nn)+'</td></tr>';}).join('')+
+    '</tbody></table></div>'+
+    '<div class="section-header"><span class="section-title">Ledger</span><span style="font-size:11px;color:rgba(255,255,255,.75);">'+t.expenses.length+' item'+(t.expenses.length===1?'':'s')+'</span></div>'+
+    '<div class="card" style="padding:4px 14px;">'+(t.expenses.length?[...t.expenses].sort((a,b)=>b.ts-a.ts).map(x=>
+      '<div class="gt-exp"><div style="min-width:0;"><b>'+gtEsc(x.desc)+'</b><div style="font-size:12px;color:var(--text-muted);">'+gtEsc(gtFirst(x.payer))+' paid · split '+((x.split||[]).length===n?'all '+n+' ways':'with '+gtEsc((x.split||[]).map(gtFirst).join(', ')))+'</div></div><span class="gt-amt">'+gtMoney(x.amount)+'</span><button class="gt-x" onclick="gtDelExpense(\''+gtEsc(x.id)+'\')" aria-label="Remove '+gtEsc(x.desc)+'">✕</button></div>').join('')
+      :'<div class="empty-state" style="padding:16px;">No expenses yet. Log the rental car, lodging, caddies, or dinner.</div>')+'</div>';
+}
+function gtAddExpense(){
+  const d=((document.getElementById('gt-xd')||{}).value||'').trim();
+  const amt=Math.round(parseFloat((document.getElementById('gt-xa')||{}).value)*100);
+  const payer=(document.getElementById('gt-xp')||{}).value;
+  const split=[...document.querySelectorAll('[id^="gt-xs-"]')].filter(c=>c.checked).map(c=>c.value);
+  if(!d){gtToast('Say what the expense was for.');return;}
+  if(!(amt>0)){gtToast('Enter an amount above $0.');return;}
+  if(!split.length){gtToast('Pick at least one person to split with.');return;}
+  mutate(()=>{gtTrip().expenses.push({id:gtUid(),desc:d,amount:amt,payer,split,ts:Date.now()});});
+  ['gt-xd','gt-xa'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  render();gtToast('Expense added.');
+}
+function gtDelExpense(id){if(!confirm('Remove this expense?'))return;mutate(()=>{const t=gtTrip();t.expenses=t.expenses.filter(x=>x.id!==id);});render();}
+
+/* ── live countdown ── */
+function gtTick(){
+  if(!state.roomCode||!isTrip()||tab!=='overview') return;
+  const cd=document.getElementById('gt-cd');if(cd) cd.innerHTML=gtHeroInner();
+  document.querySelectorAll('[data-mini]').forEach(el=>{const s=gtMiniCd(+el.dataset.mini);if(s)el.textContent=s;else{el.textContent='Teeing off now';el.removeAttribute('data-mini');}});
+}
+setInterval(gtTick,1000);
 
 async function init(){
   if(state.roomCode){
