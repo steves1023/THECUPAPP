@@ -145,6 +145,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .mh-chev.closed{transform:rotate(-90deg);}
 .mh-course{flex:1;min-width:0;}
 .mh-course-name{color:#fff;font-size:15px;font-weight:bold;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mh-when{margin-top:3px;font-size:12px;font-weight:bold;color:var(--maize);}
 .mh-sub{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;font-size:11px;color:rgba(255,255,255,0.7);}
 .mh-sub span+span::before{content:"·";margin-right:10px;color:rgba(255,255,255,0.4);}
 .mh-pill{flex-shrink:0;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,0.14);color:#fff;white-space:nowrap;}
@@ -1857,6 +1858,19 @@ function setAllMatchesCollapsed(on){
   try{localStorage.setItem(MC_KEY,JSON.stringify([...s]));}catch(e){}
   renderTabInPlace();
 }
+function matchCourseNameFromDraft(d){
+  const v=String(d.courseName||'').trim();
+  const real=d.courseData?d.courseData.name:'';
+  return v&&v!==real?v:'';
+}
+function matchWhen(m){
+  if(!m||!m.teeDate) return '';
+  const dt=new Date(m.teeDate+'T'+(m.teeTime||'12:00'));
+  if(isNaN(dt)) return '';
+  const day=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  return m.teeTime?day+' · '+dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):day;
+}
+function matchSortKey(m){return m&&m.teeDate?m.teeDate+'T'+(m.teeTime||'99:99'):'9999';}
 function matchHeader(m,i,o){
   const collapsed=isMatchCollapsed(m,i);
   const status=o.final?'<span class="mh-pill mh-final">Final</span>':(o.played>0?'<span class="mh-pill">Thru '+o.played+'</span>':'<span class="mh-pill mh-dim">Not started</span>');
@@ -1865,7 +1879,7 @@ function matchHeader(m,i,o){
     '<div class="mh-top" onclick="toggleMatchCollapse('+i+')" role="button" tabindex="0" aria-expanded="'+(!collapsed)+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleMatchCollapse('+i+');}">'+
       '<span class="mh-chev'+(collapsed?' closed':'')+'" aria-hidden="true">▾</span>'+
       '<div class="mh-course"><div class="mh-course-name">'+(o.course?'⛳ '+o.course:'<span style="opacity:.6">No course selected</span>')+'</div>'+
-        '<div class="mh-sub"><span>'+(FORMATS[m.format]||m.format)+'</span>'+(o.withInd?'<span>+ Individual</span>':'')+'<span>'+(m.totalHoles||18)+' holes</span></div></div>'+
+        (matchWhen(m)?'<div class="mh-when">📅 '+matchWhen(m)+'</div>':'')+'<div class="mh-sub"><span>'+(FORMATS[m.format]||m.format)+'</span>'+(o.withInd?'<span>+ Individual</span>':'')+'<span>'+(m.totalHoles||18)+' holes</span></div></div>'+
       status+
     '</div>'+
     (collapsed?'':'<div class="mh-actions">'+
@@ -1949,7 +1963,7 @@ function renderMatchCard(m,i){
     const dotBg=cls==="win1"?_c1:cls==="win2"?_c2:cls==="halve"?"rgba(0,39,76,0.25)":"rgba(0,39,76,0.08)";
     dots+=`<div style="display:flex;flex-direction:column;align-items:center;gap:1px;"><span style="font-size:7px;color:rgba(0,39,76,0.35);font-family:Arial;font-weight:bold;line-height:1;">${h}</span><div class="hp-dot" style="background:${dotBg};"></div></div>`;
   }
-  const cn=m.courseData?m.courseData.name:(state.settings.courseData?state.settings.courseData.name:'');
+  const cn=m.courseName||(m.courseData?m.courseData.name:(state.settings.courseData?state.settings.courseData.name:''));
   const myPid=state.players.find(p=>p.name===state.myName)?.id;
   const canScore=true; // All participants can enter scores
   const _mcColl=isMatchCollapsed(m,i);
@@ -2078,7 +2092,7 @@ function renderGroupedMatches(){
     else liveHtml+=card;
   }
 
-  matches.forEach((m,i)=>renderGroup(m,i));
+  matches.map((m,i)=>({m,i})).sort((a,b)=>{const ka=matchSortKey(a.m),kb=matchSortKey(b.m);return ka<kb?-1:ka>kb?1:a.i-b.i;}).forEach(({m,i})=>renderGroup(m,i));
 
   let out=liveHtml;
   if(doneHtml){
@@ -2095,7 +2109,7 @@ function renderGroupedMatches(){
 
 function renderGroupCard(parent,pi,children){
   const pRes=mResult(parent);
-  const cn=parent.courseData?parent.courseData.name:(state.settings.courseData?state.settings.courseData.name:'');
+  const cn=parent.courseName||(parent.courseData?parent.courseData.name:(state.settings.courseData?state.settings.courseData.name:''));
   const pPlayed=Object.keys(parent.holes||{}).filter(h=>{const d=(parent.holes||{})[h];return d&&d.t1!=null&&d.t2!=null;}).length;
   const myPid=state.players.find(p=>p.name===state.myName)?.id;
 
@@ -2658,7 +2672,7 @@ function openScorecard(mi,startHole){
     <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;border:2px solid #C0392B;"><span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:2px;border:2px solid #8B0000;background:#fdecea;font-size:9px;font-weight:bold;color:#8B0000;">D</span></span><span style="font-size:10px;color:var(--text-muted);">Dbl+</span>
   </div>`;
 
-  const courseName=cd?cd.name:'';
+  const courseName=(state.matches[mi]&&state.matches[mi].courseName)||(cd?cd.name:'');
 
   modal=`<div class="modal" onclick="event.stopPropagation()" style="padding:0;overflow:hidden;">
     <!-- Top bar -->
@@ -2786,8 +2800,8 @@ function updHole(mi,h,t,v,par){
 
 /* \u2550\u2550\u2550 MATCH MODAL \u2550\u2550\u2550 */
 function openMatchModal(idx){
-  if(idx!=null){const m=state.matches[idx];matchDraft={editIdx:idx,format:m.format,totalHoles:m.totalHoles,matchType:m.matchType||'teams',useNet:m.useNet,skinsEnabled:m.skinsEnabled||false,skinsValue:m.skinsValue||5,indPlayers:[...(m.indPlayers||[])],indPlayerSides:{...(m.indPlayerSides||{})},linkedTeamMatch:false,createIndividuals:false,pairings:[],team1Players:[...(m.team1Players||[])],team2Players:[...(m.team2Players||[])],notes:m.notes||'',courseData:m.courseData||null,selectedTee:m.selectedTee||0,playerTees:{...(m.playerTees||{})}};}
-  else matchDraft={editIdx:null,format:'fourball',totalHoles:state.settings.holes||18,matchType:'teams',useNet:true,skinsEnabled:false,skinsValue:5,indPlayers:[],indPlayerSides:{},linkedTeamMatch:false,createIndividuals:false,pairings:[],team1Players:[],team2Players:[],notes:'',courseData:state.settings.courseData||null,selectedTee:0,playerTees:{}};
+  if(idx!=null){const m=state.matches[idx];matchDraft={editIdx:idx,format:m.format,totalHoles:m.totalHoles,matchType:m.matchType||'teams',useNet:m.useNet,skinsEnabled:m.skinsEnabled||false,skinsValue:m.skinsValue||5,indPlayers:[...(m.indPlayers||[])],indPlayerSides:{...(m.indPlayerSides||{})},linkedTeamMatch:false,createIndividuals:false,pairings:[],team1Players:[...(m.team1Players||[])],team2Players:[...(m.team2Players||[])],notes:m.notes||'',courseData:m.courseData||null,selectedTee:m.selectedTee||0,playerTees:{...(m.playerTees||{})},courseName:m.courseName||'',teeDate:m.teeDate||'',teeTime:m.teeTime||''};}
+  else matchDraft={editIdx:null,format:'fourball',totalHoles:state.settings.holes||18,matchType:'teams',useNet:true,skinsEnabled:false,skinsValue:5,indPlayers:[],indPlayerSides:{},linkedTeamMatch:false,createIndividuals:false,pairings:[],team1Players:[],team2Players:[],notes:'',courseData:state.settings.courseData||null,selectedTee:0,playerTees:{},courseName:'',teeDate:(state.eventType==='golftrip'&&state.trip&&state.trip.start)||'',teeTime:''};
   renderMatchModal();
 }
 function renderMatchModal(){
@@ -2892,13 +2906,22 @@ function renderMatchModal(){
       <label class="form-label">Course</label>
       ${cn
         ? `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(0,39,76,0.04);border:1px solid rgba(0,39,76,0.12);border-radius:var(--radius);">
-            <span style="font-size:13px;font-weight:bold;color:var(--blue);flex:1;">⛳ ${cn}</span>
+            <span style="font-size:12px;color:var(--text-muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⛳ ${cn}</span>
             <button class="btn btn-sm btn-ghost" onclick="openCourseSearch(0)" style="flex-shrink:0;">Change</button>
-            <button class="btn btn-sm btn-ghost" onclick="draftSet('courseData',null)" style="color:#C0392B;flex-shrink:0;">✕</button>
+            <button class="btn btn-sm btn-ghost" onclick="matchDraft.courseName='';draftSet('courseData',null)" style="color:#C0392B;flex-shrink:0;">✕</button>
           </div>`
         : `<button class="btn btn-gold w-full" onclick="openCourseSearch(0)" style="font-size:13px;">🔍 Search &amp; Select Course</button>
            <div style="font-size:11px;color:var(--text-muted);font-family:Arial;margin-top:4px;text-align:center;">Select a course to get hole pars, distances &amp; stroke indexes</div>`
       }
+      <label class="form-label" for="md-cname" style="margin-top:10px;">Course name <span style="font-weight:normal;text-transform:none;color:var(--text-dim);">(shown on the match)</span></label>
+      <input type="text" id="md-cname" maxlength="60" value="${(d.courseName||(d.courseData?d.courseData.name:'')).replace(/"/g,'&quot;')}" placeholder="${cn?cn.replace(/"/g,'&quot;'):'e.g. Ozarks National'}" oninput="matchDraft.courseName=this.value">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date &amp; tee time</label>
+      <div class="grid-2">
+        <input type="date" id="md-date" value="${d.teeDate||''}" oninput="matchDraft.teeDate=this.value" onchange="matchDraft.teeDate=this.value" aria-label="Match date">
+        <input type="time" id="md-time" value="${d.teeTime||''}" oninput="matchDraft.teeTime=this.value" onchange="matchDraft.teeTime=this.value" aria-label="Tee time">
+      </div>
     </div>
     ${teeSel}
     <div class="form-group">
@@ -3059,14 +3082,17 @@ function saveMatch(){
       matchType:d.matchType||'teams',
       notes:d.notes||'',courseData:d.courseData,selectedTee:d.selectedTee||0,
       playerTees:{...(d.playerTees||{})},
+      courseName:matchCourseNameFromDraft(d),teeDate:d.teeDate||'',teeTime:d.teeTime||'',
       matchBets:[]
     };
     if(d.editIdx!=null){
       // Edit existing — preserve holes (scores already entered)
       const existing=state.matches[d.editIdx];
       const savedHoles=existing.holes||{};
+      const savedBets=existing.matchBets||[];
       Object.assign(existing,base);
       existing.holes=savedHoles; // restore scores
+      existing.matchBets=savedBets; // keep bets
       if(isInd){
         existing.indPlayers=d.indPlayers||[];
         existing.indPlayerSides=d.indPlayerSides||{};
@@ -3086,6 +3112,7 @@ function saveMatch(){
           lm.hdcpPercent=existing.hdcpPercent;
           lm.totalHoles=existing.totalHoles;
           lm.courseData=existing.courseData;
+          lm.courseName=existing.courseName;lm.teeDate=existing.teeDate;lm.teeTime=existing.teeTime;
           lm.selectedTee=existing.selectedTee;
           lm.playerTees=existing.playerTees;
           if(lm.matchType==='individual'&&!lm.is1v1) existingIndId=lm.id;
