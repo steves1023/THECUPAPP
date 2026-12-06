@@ -137,6 +137,35 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .team-card.t1{border-color:rgba(0,39,76,0.3);}
 .team-card.t2{border-color:rgba(255,203,5,0.5);}
 
+
+/* ── MATCH HEADER ── */
+.match-card-header.mh{display:block;padding:0;}
+.mh-top{display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer;-webkit-user-select:none;user-select:none;}
+.mh-chev{color:var(--maize);font-size:16px;line-height:1;transition:transform .15s;flex-shrink:0;width:16px;text-align:center;}
+.mh-chev.closed{transform:rotate(-90deg);}
+.mh-course{flex:1;min-width:0;}
+.mh-course-name{color:#fff;font-size:15px;font-weight:bold;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mh-sub{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;font-size:11px;color:rgba(255,255,255,0.7);}
+.mh-sub span+span::before{content:"·";margin-right:10px;color:rgba(255,255,255,0.4);}
+.mh-pill{flex-shrink:0;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,0.14);color:#fff;white-space:nowrap;}
+.mh-pill.mh-final{background:var(--maize);color:var(--blue);}
+.mh-pill.mh-dim{color:rgba(255,255,255,0.6);font-weight:normal;}
+.mh-actions{display:flex;gap:6px;padding:0 12px 11px;}
+.mh-act{flex:1;min-width:0;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;font-family:Arial,sans-serif;padding:0;}
+.mh-act.mh-score{flex:2;background:var(--maize);border-color:var(--maize);color:var(--blue);font-weight:bold;font-size:13px;}
+.mh-act.mh-on{color:var(--maize);}
+.mh-act.mh-off{opacity:.4;}
+.mh-act.mh-done{color:#2ECC40;border-color:rgba(46,204,64,0.5);}
+.mh-act.mh-del{color:#ff9aa2;border-color:rgba(255,150,150,0.3);}
+.mh-summary{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:13px;font-weight:bold;color:var(--blue);cursor:pointer;}
+.mh-summary span{flex:1;min-width:0;display:flex;align-items:center;gap:6px;}
+.mh-summary span.r{flex-direction:row-reverse;}
+.mh-summary em{font-style:normal;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.mh-summary span.r em{text-align:right;}
+.mh-summary i{width:9px;height:9px;border-radius:50%;flex-shrink:0;display:inline-block;}
+.mh-summary b{font-size:10px;color:var(--text-dim);text-transform:uppercase;}
+.match-card.mc-collapsed>*:not(.match-card-header):not(.mh-summary){display:none!important;}
+.match-card.mc-collapsed .mh-top{padding-bottom:11px;}
 /* ── GOLF TRIP ── */
 .gt-hero{background:var(--blue);color:#fff;border-radius:var(--radius-lg);margin:12px;padding:16px;border-bottom:4px solid var(--maize);box-shadow:0 4px 14px rgba(0,39,76,0.25);position:relative;overflow:hidden;}
 .gt-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.03) 40px 80px);pointer-events:none;}
@@ -1771,9 +1800,9 @@ function renderScoreboard(){
       <!-- Team 1 -->
       <div style="flex:1;background:${state.team1.color};display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 10px;position:relative;">
         ${t1wins?'<div style="position:absolute;top:4px;right:6px;font-size:18px;">🏆</div>':''}
-        <div style="font-size:11px;font-weight:bold;color:rgba(255,255,255,0.85);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center;">${state.team1.name}</div>
-        <div style="font-size:54px;font-weight:900;color:#fff;line-height:1;font-family:Arial,sans-serif;">${t1}</div>
-        <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px;">${t1wins?'🥇 WINNER':'pts'}</div>
+        <div style="font-size:11px;font-weight:bold;color:${teamInk(state.team1.color)};opacity:0.85;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center;">${state.team1.name}</div>
+        <div style="font-size:54px;font-weight:900;color:${teamInk(state.team1.color)};line-height:1;font-family:Arial,sans-serif;">${t1}</div>
+        <div style="font-size:10px;color:${teamInk(state.team1.color)};opacity:0.65;margin-top:2px;">${t1wins?'🥇 WINNER':'pts'}</div>
       </div>
       <!-- Divider + need -->
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;min-width:70px;gap:3px;">
@@ -1788,9 +1817,9 @@ function renderScoreboard(){
       <!-- Team 2 -->
       <div style="flex:1;background:${state.team2.color};display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 10px;position:relative;">
         ${t2wins?'<div style="position:absolute;top:4px;left:6px;font-size:18px;">🏆</div>':''}
-        <div style="font-size:11px;font-weight:bold;color:rgba(255,255,255,0.85);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center;">${state.team2.name}</div>
-        <div style="font-size:54px;font-weight:900;color:#fff;line-height:1;font-family:Arial,sans-serif;">${t2}</div>
-        <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px;">${t2wins?'🥇 WINNER':'pts'}</div>
+        <div style="font-size:11px;font-weight:bold;color:${teamInk(state.team2.color)};opacity:0.85;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center;">${state.team2.name}</div>
+        <div style="font-size:54px;font-weight:900;color:${teamInk(state.team2.color)};line-height:1;font-family:Arial,sans-serif;">${t2}</div>
+        <div style="font-size:10px;color:${teamInk(state.team2.color)};opacity:0.65;margin-top:2px;">${t2wins?'🥇 WINNER':'pts'}</div>
       </div>
     </div>
     <!-- Progress bar -->
@@ -1802,9 +1831,53 @@ function renderScoreboard(){
 
 
 
-  <div class="section-header"><span class="section-title">${state.matches.filter(m=>!m.completedAt).length>0?'Live Matches':'Matches'}</span><button class="btn btn-sm btn-gold" onclick="openMatchModal(null)">+ Match</button></div>
+  <div class="section-header"><span class="section-title">${state.matches.filter(m=>!m.completedAt).length>0?'Live Matches':'Matches'}</span><div style="display:flex;gap:6px;">${matchCollapseBtn()}<button class="btn btn-sm btn-gold" onclick="openMatchModal(null)">+ Match</button></div></div>
   ${state.matches.length===0?`<div class="empty-state">No matches yet. Tap + Match to begin.</div>`:''}
   ${renderGroupedMatches()}`;
+}
+
+
+/* ═══ MATCH HEADER + COLLAPSE ═══ */
+function teamInk(hex){const h=String(hex||'').replace('#','');if(h.length!==6)return '#fff';const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return (0.299*r+0.587*g+0.114*b)>165?'#00274C':'#fff';}
+function teamLabelColor(hex){const h=String(hex||'').replace('#','');if(h.length!==6)return 'var(--maize)';const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return (0.299*r+0.587*g+0.114*b)<90?'var(--maize)':hex;}
+const MC_KEY='cup_collapsed_matches';
+function mcCollapsedSet(){try{return new Set(JSON.parse(localStorage.getItem(MC_KEY)||'[]'));}catch(e){return new Set();}}
+function mcKey(m,i){return String(m&&m.id!=null?m.id:'i'+i);}
+function isMatchCollapsed(m,i){return mcCollapsedSet().has(mcKey(m,i));}
+function toggleMatchCollapse(i){
+  const m=state.matches[i];if(!m)return;
+  const s=mcCollapsedSet(),k=mcKey(m,i);
+  if(s.has(k))s.delete(k);else s.add(k);
+  try{localStorage.setItem(MC_KEY,JSON.stringify([...s]));}catch(e){}
+  renderTabInPlace();
+}
+function matchCollapseBtn(){if(state.matches.length<2)return '';const all=state.matches.every((m,i)=>isMatchCollapsed(m,i));return '<button class="btn btn-sm btn-ghost" style="color:#fff;border-color:rgba(255,255,255,0.35);" onclick="setAllMatchesCollapsed('+(!all)+')">'+(all?'Expand all':'Collapse all')+'</button>';}
+function setAllMatchesCollapsed(on){
+  const s=new Set(on?state.matches.map((m,i)=>mcKey(m,i)):[]);
+  try{localStorage.setItem(MC_KEY,JSON.stringify([...s]));}catch(e){}
+  renderTabInPlace();
+}
+function matchHeader(m,i,o){
+  const collapsed=isMatchCollapsed(m,i);
+  const status=o.final?'<span class="mh-pill mh-final">Final</span>':(o.played>0?'<span class="mh-pill">Thru '+o.played+'</span>':'<span class="mh-pill mh-dim">Not started</span>');
+  const btn=(on,ic,title,extra)=>'<button class="mh-act'+(extra||'')+'" onclick="event.stopPropagation();'+on+'" title="'+title+'" aria-label="'+title+'">'+ic+'</button>';
+  return '<div class="match-card-header mh">'+
+    '<div class="mh-top" onclick="toggleMatchCollapse('+i+')" role="button" tabindex="0" aria-expanded="'+(!collapsed)+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleMatchCollapse('+i+');}">'+
+      '<span class="mh-chev'+(collapsed?' closed':'')+'" aria-hidden="true">▾</span>'+
+      '<div class="mh-course"><div class="mh-course-name">'+(o.course?'⛳ '+o.course:'<span style="opacity:.6">No course selected</span>')+'</div>'+
+        '<div class="mh-sub"><span>'+(FORMATS[m.format]||m.format)+'</span>'+(o.withInd?'<span>+ Individual</span>':'')+'<span>'+(m.totalHoles||18)+' holes</span></div></div>'+
+      status+
+    '</div>'+
+    (collapsed?'':'<div class="mh-actions">'+
+      (o.canScore?btn('openScorecard('+i+')','✏️ <span>Score</span>','Enter scores',' mh-score'):'')+
+      btn('openMatchBetModal('+i+')','💰','Bets')+
+      btn('toggleCountsForTeam('+i+')','🏆','Counts toward team score',m.countsForTeam===false?' mh-off':' mh-on')+
+      btn('toggleComplete('+i+')','✓','Mark complete',m.completedAt?' mh-done':'')+
+      btn('openMatchModal('+i+')','✎','Edit match')+
+      btn('delMatch('+i+')','✕','Delete match',' mh-del')+
+    '</div>')+
+  '</div>'+
+  (collapsed?'<div class="mh-summary" onclick="toggleMatchCollapse('+i+')"><span><i style="background:'+state.team1.color+'"></i><em>'+o.l1+'</em></span><b>vs</b><span class="r"><i style="background:'+state.team2.color+'"></i><em>'+o.l2+'</em></span></div>':'');
 }
 
 /* \u2550\u2550\u2550 MATCH CARD \u2550\u2550\u2550 */
@@ -1879,22 +1952,9 @@ function renderMatchCard(m,i){
   const cn=m.courseData?m.courseData.name:(state.settings.courseData?state.settings.courseData.name:'');
   const myPid=state.players.find(p=>p.name===state.myName)?.id;
   const canScore=true; // All participants can enter scores
-  return`<div class="match-card">
-    <div class="match-card-header">
-      <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;">
-        <span class="match-format-badge">${FORMATS[m.format]||m.format}</span>
-        ${res.winner!==null?`<span style="font-size:10px;padding:2px 8px;border-radius:20px;background:rgba(255,203,5,0.25);color:var(--maize);font-family:Arial;">Final</span>`:`<span style="font-size:10px;color:rgba(255,255,255,0.75);font-family:Arial;">${played}/${m.totalHoles}</span>`}
-        ${cn?`<span style="font-size:10px;color:#52c97a;font-family:Arial;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">\u26f3 ${cn}</span>`:''}
-      </div>
-      <div style="display:flex;gap:4px;">
-        ${canScore&&!m.is1v1&&!state.matches.some(lm=>lm.linkedFrom===m.id&&lm.matchType==='individual')?`<button class="btn btn-sm btn-gold" onclick="openScorecard(${i})" style="padding:4px 10px;">✏️</button>`:''}
-        <button class="btn btn-sm btn-ghost" onclick="openMatchBetModal(${i})" style="color:var(--maize);border-color:rgba(255,203,5,0.4);padding:4px 8px;">💰</button>
-        <button class="btn btn-sm btn-ghost" onclick="toggleCountsForTeam(${i})" style="color:${m.countsForTeam===false?'rgba(255,255,255,0.25)':'var(--maize)'};border-color:rgba(255,255,255,0.15);padding:4px 8px;" title="Team score">🏆</button>
-        <button class="btn btn-sm btn-ghost" onclick="toggleComplete(${i})" style="color:${m.completedAt?'#2ECC40':'rgba(255,255,255,0.4)'};border-color:rgba(255,255,255,0.15);padding:4px 8px;" title="Complete">✓</button>
-        <button class="btn btn-sm btn-ghost" onclick="openMatchModal(${i})" style="color:#fff;border-color:rgba(255,255,255,0.2);padding:4px 8px;">✎</button>
-        <button class="btn btn-sm btn-ghost" onclick="delMatch(${i})" style="color:#ff9aa2;border-color:rgba(255,150,150,0.2);padding:4px 8px;">✕</button>
-      </div>
-    </div>
+  const _mcColl=isMatchCollapsed(m,i);
+  return`<div class="match-card${_mcColl?' mc-collapsed':''}">
+    ${matchHeader(m,i,{course:cn,final:res.winner!==null,played,canScore:canScore&&!m.is1v1&&!state.matches.some(lm=>lm.linkedFrom===m.id&&lm.matchType==='individual'),withInd:false,l1:t1l,l2:t2l})}
     <div class="match-body">
       <div class="match-players-col">
         ${m.matchType==='individual'?(()=>{
@@ -1987,7 +2047,7 @@ function renderMatchCard(m,i){
 }
 function mLabel(m,tn){const ids=tn===1?m.team1Players:m.team2Players;if(!ids||!ids.length)return tn===1?state.team1.name:state.team2.name;return ids.map(id=>{const p=state.players.find(pl=>pl.id===id);return p?p.name:'?';}).join(' / ');}
 function renderMatches(){
-  return`<div class="section-header"><span class="section-title">All Matches</span><button class="btn btn-sm btn-gold" onclick="openMatchModal(null)">+ New Match</button></div>`
+  return`<div class="section-header"><span class="section-title">All Matches</span><div style="display:flex;gap:6px;">${matchCollapseBtn()}<button class="btn btn-sm btn-gold" onclick="openMatchModal(null)">+ New Match</button></div></div>`
     +(state.matches.length===0?`<div class="empty-state">No matches yet.</div>`:'')
     +renderGroupedMatches();
 }
@@ -2201,23 +2261,9 @@ function renderGroupCard(parent,pi,children){
     </div>`;
   }).join('');
 
-  return`<div class="match-card" style="margin-bottom:10px;">
-    <div class="match-card-header">
-      <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;">
-        <span class="match-format-badge">${FORMATS[parent.format]||parent.format}</span>
-        ${children.length>0?`<span style="font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);font-family:Arial;">+ Individual</span>`:''}
-        ${pRes.winner!==null?`<span style="font-size:10px;padding:2px 8px;border-radius:20px;background:rgba(255,203,5,0.25);color:var(--maize);font-family:Arial;">Final</span>`:`<span style="font-size:10px;color:rgba(255,255,255,0.75);font-family:Arial;">${pPlayed}/${parent.totalHoles}</span>`}
-        ${cn?`<span style="font-size:10px;color:#52c97a;font-family:Arial;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⛳ ${cn}</span>`:''}
-      </div>
-      <div style="display:flex;gap:4px;">
-        ${canScoreParent?`<button class="btn btn-sm btn-gold" onclick="openScorecard(${pi})" style="padding:4px 10px;">✏️</button>`:''}
-        <button class="btn btn-sm btn-ghost" onclick="openMatchBetModal(${pi})" style="color:var(--maize);border-color:rgba(255,203,5,0.4);padding:4px 8px;">💰</button>
-        <button class="btn btn-sm btn-ghost" onclick="toggleCountsForTeam(${pi})" style="color:${parent.countsForTeam===false?'rgba(255,255,255,0.25)':'var(--maize)'};border-color:rgba(255,255,255,0.15);padding:4px 8px;">🏆</button>
-        <button class="btn btn-sm btn-ghost" onclick="toggleComplete(${pi})" style="color:${parent.completedAt?'#2ECC40':'rgba(255,255,255,0.4)'};border-color:rgba(255,255,255,0.15);padding:4px 8px;">✓</button>
-        <button class="btn btn-sm btn-ghost" onclick="openMatchModal(${pi})" style="color:#fff;border-color:rgba(255,255,255,0.2);padding:4px 8px;">✎</button>
-        <button class="btn btn-sm btn-ghost" onclick="delMatch(${pi})" style="color:#ff9aa2;border-color:rgba(255,150,150,0.2);padding:4px 8px;">✕</button>
-      </div>
-    </div>
+  const _mcColl=isMatchCollapsed(parent,pi);
+  return`<div class="match-card${_mcColl?' mc-collapsed':''}" style="margin-bottom:10px;">
+    ${matchHeader(parent,pi,{course:cn,final:pRes.winner!==null,played:pPlayed,canScore:canScoreParent,withInd:children.length>0,l1:mLabel(parent,1),l2:mLabel(parent,2)})}
     <div class="match-body">
       <div class="match-players-col">
         <div class="match-player-row">
@@ -3242,7 +3288,7 @@ function renderTeams(){
     ${teams.map(t=>`<div class="team-card" style="border:2px solid ${t.color}44;">
       <div style="height:3px;border-radius:2px;background:${t.color};margin-bottom:8px;"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-        <div style="font-size:13px;font-weight:bold;color:${t.color};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${t.name}</div>
+        <div style="font-size:13px;font-weight:bold;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${t.name}</div>
         <button class="btn btn-sm btn-ghost" onclick="openEditTeam(${t.idx})" style="flex-shrink:0;font-size:10px;padding:3px 8px;margin-left:4px;">Edit</button>
       </div>
       <div style="font-size:26px;font-weight:bold;color:var(--blue);text-align:center;padding:2px 0;">${teamPts(t.idx)}</div>
@@ -3251,7 +3297,7 @@ function renderTeams(){
     </div>`).join('')}
   </div>
   ${teams.map(t=>{const players=(t.players||[]).map(id=>state.players.find(p=>p.id===id)).filter(Boolean);
-    return`<div class="section-header" style="padding-top:8px;"><span class="section-title" style="color:${t.color};">${t.name}</span></div>
+    return`<div class="section-header" style="padding-top:8px;"><span class="section-title" style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;border-radius:50%;background:${t.color};border:2px solid rgba(255,255,255,0.85);flex-shrink:0;"></span>${t.name}</span></div>
       <div style="padding:0 12px;">${players.length?players.map(p=>renderPRow(p,t.idx)).join(''):`<div class="empty-state" style="padding:12px;">No players yet.</div>`}</div>`;}).join('')}
   <div class="section-header" style="padding-top:8px;"><span class="section-title">Unassigned</span></div>
   <div style="padding:0 12px;">${renderUnassigned()}</div>`;
