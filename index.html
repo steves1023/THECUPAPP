@@ -152,6 +152,43 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .ist-pts b{display:block;font-size:24px;line-height:1;color:var(--blue);}
 .ist-pts span{font-size:10px;color:var(--text-dim);text-transform:uppercase;}
 .ist-foot{font-size:11px;color:var(--text-muted);padding:8px 14px;background:var(--surface2);}
+
+/* ── MATCH KINDS / FFA ── */
+.mk-opt{flex:1;padding:9px 4px;border-radius:var(--radius);border:2px solid var(--border);background:#fff;cursor:pointer;text-align:center;}
+.mk-opt.on{border-color:var(--blue);background:rgba(255,203,5,.25);}
+.mk-ic{font-size:16px;line-height:1;}
+.mk-l{font-size:11px;font-weight:bold;color:var(--blue);margin-top:3px;line-height:1.15;}
+.player-pick-item.on-other{opacity:.55;}
+.other-tag{display:inline-block;white-space:nowrap;font-size:9px;font-weight:bold;padding:1px 6px;border-radius:8px;background:rgba(0,39,76,.08);color:var(--text-muted);margin-left:4px;}
+.ffa{padding:0 0 6px;}
+.ffa-sec{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);padding:12px 14px 6px;border-top:1px solid var(--border);}
+.ffa-sec:first-child{border-top:0;}
+.ffa-sec span{font-weight:normal;text-transform:none;letter-spacing:0;font-size:11px;}
+.ffa-row{display:flex;align-items:center;gap:10px;padding:8px 14px;}
+.ffa-row.lead{background:rgba(255,203,5,.14);}
+.ffa-rank{min-width:22px;text-align:center;font-weight:bold;color:var(--text-dim);}
+.ffa-name{font-size:14px;font-weight:bold;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ffa-name span{font-size:10px;font-weight:normal;color:var(--text-dim);}
+.ffa-rec{font-size:11px;color:var(--text-muted);}
+.ffa-pts{text-align:right;}
+.ffa-pts b{display:block;font-size:20px;line-height:1;color:var(--blue);}
+.ffa-pts span{font-size:9px;color:var(--text-dim);text-transform:uppercase;}
+.ffa-pair{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 14px;font-size:13px;border-top:1px solid rgba(0,39,76,.05);}
+.ffa-pair span{font-weight:bold;color:var(--blue);white-space:nowrap;}
+.ffa-pair i{font-style:normal;font-weight:normal;color:var(--text-dim);font-size:11px;}
+.ffa-pair b{font-size:12px;padding:3px 9px;border-radius:12px;background:rgba(0,39,76,.06);color:var(--text-muted);font-weight:bold;text-align:right;}
+.ffa-pair b.live{background:rgba(0,39,76,.1);color:var(--blue);}
+.ffa-pair b.done{background:var(--blue);color:var(--maize);}
+.ffa-grid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 10px 6px;}
+.ffa-grid{border-collapse:collapse;font-size:12px;margin-bottom:8px;min-width:100%;font-variant-numeric:tabular-nums;}
+.ffa-grid th,.ffa-grid td{padding:5px 4px;text-align:center;border-bottom:1px solid rgba(0,39,76,.07);min-width:24px;}
+.ffa-grid thead th{background:var(--blue);color:#fff;font-size:11px;}
+.ffa-grid thead th.nm{color:var(--maize);text-align:left;}
+.ffa-grid tr.par td,.ffa-grid tr.par th{background:rgba(0,39,76,.85);color:rgba(255,255,255,.7);font-size:10px;font-weight:normal;}
+.ffa-grid td.nm{text-align:left;font-weight:bold;color:var(--blue);white-space:nowrap;padding-right:8px;position:sticky;left:0;background:#fff;}
+.ffa-grid td.tot{font-weight:bold;background:rgba(255,203,5,.18);}
+.ffa-grid td.bd{color:#1B5E20;font-weight:bold;}
+.ffa-grid td.bg{color:#B71C1C;}
 /* ── MATCH HEADER ── */
 .match-card-header.mh{display:block;padding:0;}
 .mh-top{display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer;-webkit-user-select:none;user-select:none;}
@@ -889,11 +926,72 @@ function adjustPtw(delta){
 
 function isRollupChild(m){return !!(m&&m.linkedFrom&&m.matchType==='individual'&&!m.is1v1);}
 function countsForTeamScore(m){return m.countsForTeam!==false&&!isRollupChild(m);}
+function isMixedMatch(m){
+  if(!m||m.ffa) return false;
+  const r1=new Set(state.team1.players||[]),r2=new Set(state.team2.players||[]);
+  return (m.team1Players||[]).some(id=>r2.has(id))||(m.team2Players||[]).some(id=>r1.has(id));
+}
+function countsForTeamPoints(m){return countsForTeamScore(m)&&!m.ffa&&!isMixedMatch(m);}
+function ffaStab(m,h,net){const cd=m.courseData||state.settings.courseData;const par=(cd&&cd.holes&&cd.holes[h-1])?cd.holes[h-1].par:4;const d=net-par;return d<=-3?5:d===-2?4:d===-1?3:d===0?2:d===1?1:0;}
+function ffaPlayers(m){return (m.indPlayers||[]).filter(id=>state.players.some(p=>p.id===id));}
+function ffaPairs(m){
+  const pids=ffaPlayers(m),all=m.indPlayers||[];
+  const hc=id=>{const p=state.players.find(pl=>pl.id===id);return p?(p.handicap||0):0;};
+  const first=id=>{const p=state.players.find(pl=>pl.id===id);return p?p.name.split(' ')[0]:'?';};
+  const total=m.totalHoles||18,stab=m.format==='stableford',stroke=stab||m.format==='stroke';
+  const out=[];
+  for(let a=0;a<pids.length;a++)for(let b=a+1;b<pids.length;b++){
+    const A=pids[a],B=pids[b],ia=all.indexOf(A),ib=all.indexOf(B);
+    const mn=Math.min(hc(A),hc(B));
+    const da=m.useNet===false?0:Math.round(hc(A)-mn),db=m.useNet===false?0:Math.round(hc(B)-mn);
+    let up=0,played=0,ta=0,tb=0;
+    for(let h=1;h<=total;h++){
+      const d=(m.holes||{})[h];if(!d)continue;
+      const ra=d['p'+ia],rb=d['p'+ib];if(ra==null||rb==null)continue;
+      played++;
+      const si=holeSI(m,h),na=ra-strokesOn(da,si,total),nb=rb-strokesOn(db,si,total);
+      if(stab){ta+=ffaStab(m,h,na);tb+=ffaStab(m,h,nb);}else{ta+=na;tb+=nb;}
+      if(na<nb)up++;else if(nb<na)up--;
+      if(!stroke&&Math.abs(up)>total-played) break; // match closed out
+    }
+    const left=total-played;let winner=null,status='Not started';
+    if(stroke){
+      const adv=stab?ta-tb:tb-ta; // >0 means A ahead
+      if(played&&!left) winner=adv>0?'a':adv<0?'b':'half';
+      if(winner==='half') status='Halved';
+      else if(winner) status=first(winner==='a'?A:B)+' by '+Math.abs(adv)+(stab?' pts':'');
+      else if(played) status=(adv===0?'Tied':first(adv>0?A:B)+' by '+Math.abs(adv)+(stab?' pts':''))+' · thru '+played;
+    } else {
+      if(played&&Math.abs(up)>left) winner=up>0?'a':'b';
+      else if(played&&!left) winner='half';
+      if(winner==='half') status='Halved';
+      else if(winner) status=first(winner==='a'?A:B)+' wins '+(left?Math.abs(up)+'&'+left:Math.abs(up)+' UP');
+      else if(played) status=(up===0?'All square':first(up>0?A:B)+' '+Math.abs(up)+' UP')+' · thru '+played;
+    }
+    out.push({a:A,b:B,up,played,left,winner,status});
+  }
+  return out;
+}
+function ffaTable(m){
+  const rows={};ffaPlayers(m).forEach(id=>rows[id]={id,w:0,l:0,h:0,pts:0});
+  ffaPairs(m).forEach(pr=>{
+    if(!pr.winner) return;
+    if(pr.winner==='half'){rows[pr.a].h++;rows[pr.b].h++;rows[pr.a].pts+=0.5;rows[pr.b].pts+=0.5;}
+    else{const W=pr.winner==='a'?pr.a:pr.b,L=pr.winner==='a'?pr.b:pr.a;rows[W].w++;rows[W].pts++;rows[L].l++;}
+  });
+  return rows;
+}
+function ffaResult(m){
+  const pr=ffaPairs(m),done=pr.filter(x=>x.winner).length;
+  const any=pr.some(x=>x.played);
+  return {winner:pr.length&&done===pr.length?'ffa':null,status:pr.length?done+'/'+pr.length+' decided':'—',points:0,leading:null,ffa:true,anyPlayed:any};
+}
 function scoringMode(){return state.settings&&state.settings.scoringMode==='individual'?'individual':'team';}
 function playerStandings(){
   const rows={};state.players.forEach(p=>rows[p.id]={p,pts:0,w:0,l:0,h:0,played:0});
   state.matches.forEach(m=>{
     if(!countsForTeamScore(m)) return;
+    if(m.ffa){Object.values(ffaTable(m)).forEach(x=>{const row=rows[x.id];if(!row)return;row.w+=x.w;row.l+=x.l;row.h+=x.h;row.pts+=x.pts;row.played+=x.w+x.l+x.h;});return;}
     const r=mResult(m);if(!r||!r.winner) return;
     const s1=new Set(m.team1Players||[]),s2=new Set([...(m.team2Players||[])].filter(id=>!s1.has(id)));
     const credit=(ids,side)=>ids.forEach(id=>{const x=rows[id];if(!x)return;x.played++;
@@ -905,7 +1003,7 @@ function playerStandings(){
 function fmtHalf(n){return Number.isInteger(n)?String(n):(Math.floor(n)?Math.floor(n)+'½':'½');}
 function renderIndividualStandings(){
   const rows=playerStandings();
-  const decided=state.matches.filter(m=>countsForTeamScore(m)&&mResult(m).winner).length;
+  const decided=state.matches.reduce((n,m)=>{if(!countsForTeamScore(m))return n;if(m.ffa)return n+ffaPairs(m).filter(x=>x.winner).length;return n+(mResult(m).winner?1:0);},0);
   if(!rows.length) return '<div class="card"><div class="empty-state" style="padding:20px;">Add players on the Teams tab to see the standings.</div></div>';
   let rank=0,prev=null;
   const body=rows.map((x,i)=>{
@@ -923,11 +1021,11 @@ function renderIndividualStandings(){
   return '<div class="ist">'+
     '<div class="ist-h"><span>🏌️ Individual Standings</span><span class="ist-sub">'+decided+' match'+(decided===1?'':'es')+' decided</span></div>'+
     body+
-    '<div class="ist-foot">Win = 1 pt · Halve = ½ pt. A team match counts once for each player on it.</div>'+
+    '<div class="ist-foot">Win = 1 pt · Halve = ½ pt. A team match counts once for each player on it. Everyone-vs-everyone counts each head-to-head.</div>'+
   '</div>';
 }
 function teamPts(tn){
-  const scoringMatches=state.matches.filter(countsForTeamScore);
+  const scoringMatches=state.matches.filter(countsForTeamPoints);
   if(tn===1||tn===2) return scoringMatches.reduce((pts,m)=>{const r=mResult(m);if(r.winner==='team'+tn)return pts+r.points;if(r.winner==='half')return pts+0.5;return pts;},0);
   const et=getTeamByIdx(tn);if(!et)return 0;
   const pids=et.players||[];
@@ -938,7 +1036,8 @@ function teamPts(tn){
 }
 function mResult(m){
   let res;
-  if(m.format==='stroke'||m.format==='stableford') res=strokeResult(m);
+  if(m.ffa) res=ffaResult(m);
+  else if(m.format==='stroke'||m.format==='stableford') res=strokeResult(m);
   else if(m.matchType==='individual') res=indResult(m);
   else res=mpResult(m);
   // Attach skins overlay result if enabled
@@ -1835,7 +1934,7 @@ function updSessionScore(si,h,gi,v,par){
 function renderScoreboard(){
   const t1=teamPts(1),t2=teamPts(2);
   const ptw=state.settings.pointsToWin||null;
-  const totalMatches=state.matches.filter(m=>countsForTeamScore(m)&&!m.linkedFrom).length;
+  const totalMatches=state.matches.filter(m=>countsForTeamPoints(m)&&!m.linkedFrom).length;
   // Default needed: majority of total possible points
   const defaultNeed=totalMatches>0?(totalMatches/2+0.5).toFixed(1):'—';
   const needDisplay=ptw||defaultNeed;
@@ -1923,13 +2022,13 @@ function matchWhen(m){
 function matchSortKey(m){return m&&m.teeDate?m.teeDate+'T'+(m.teeTime||'99:99'):'9999';}
 function matchHeader(m,i,o){
   const collapsed=isMatchCollapsed(m,i);
-  const status=o.final?'<span class="mh-pill mh-final">Final</span>':(o.played>0?'<span class="mh-pill">Thru '+o.played+'</span>':'<span class="mh-pill mh-dim">Not started</span>');
+  const status=o.pill?o.pill:o.final?'<span class="mh-pill mh-final">Final</span>':(o.played>0?'<span class="mh-pill">Thru '+o.played+'</span>':'<span class="mh-pill mh-dim">Not started</span>');
   const btn=(on,ic,title,extra)=>'<button class="mh-act'+(extra||'')+'" onclick="event.stopPropagation();'+on+'" title="'+title+'" aria-label="'+title+'">'+ic+'</button>';
   return '<div class="match-card-header mh">'+
     '<div class="mh-top" onclick="toggleMatchCollapse('+i+')" role="button" tabindex="0" aria-expanded="'+(!collapsed)+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleMatchCollapse('+i+');}">'+
       '<span class="mh-chev'+(collapsed?' closed':'')+'" aria-hidden="true">▾</span>'+
       '<div class="mh-course"><div class="mh-course-name">'+(o.course?'⛳ '+o.course:'<span style="opacity:.6">No course selected</span>')+'</div>'+
-        (matchWhen(m)?'<div class="mh-when">📅 '+matchWhen(m)+'</div>':'')+'<div class="mh-sub"><span>'+(FORMATS[m.format]||m.format)+'</span>'+(o.withInd?'<span>+ Individual</span>':'')+'<span>'+(m.totalHoles||18)+' holes</span></div></div>'+
+        (matchWhen(m)?'<div class="mh-when">📅 '+matchWhen(m)+'</div>':'')+'<div class="mh-sub"><span>'+(FORMATS[m.format]||m.format)+'</span>'+(m.ffa?'<span>Everyone vs everyone</span>':'')+(isMixedMatch(m)?'<span>Mixed teams</span>':'')+(o.withInd?'<span>+ Individual</span>':'')+'<span>'+(m.totalHoles||18)+' holes</span></div></div>'+
       status+
     '</div>'+
     (collapsed?'':'<div class="mh-actions">'+
@@ -1941,11 +2040,12 @@ function matchHeader(m,i,o){
       btn('delMatch('+i+')','✕','Delete match',' mh-del')+
     '</div>')+
   '</div>'+
-  (collapsed?'<div class="mh-summary" onclick="toggleMatchCollapse('+i+')"><span><i style="background:'+state.team1.color+'"></i><em>'+o.l1+'</em></span><b>vs</b><span class="r"><i style="background:'+state.team2.color+'"></i><em>'+o.l2+'</em></span></div>':'');
+  (collapsed&&o.summary?'<div class="mh-summary" onclick="toggleMatchCollapse('+i+')"><span><em>'+o.summary+'</em></span></div>':'')+(collapsed&&!o.summary?'<div class="mh-summary" onclick="toggleMatchCollapse('+i+')"><span><i style="background:'+state.team1.color+'"></i><em>'+o.l1+'</em></span><b>vs</b><span class="r"><i style="background:'+state.team2.color+'"></i><em>'+o.l2+'</em></span></div>':'');
 }
 
 /* \u2550\u2550\u2550 MATCH CARD \u2550\u2550\u2550 */
 function renderMatchCard(m,i){
+  if(m.ffa) return renderFfaCard(m,i);
   const res=mResult(m),t1l=mLabel(m,1),t2l=mLabel(m,2);
   const isIndMatch=m.matchType==='individual';
   const played=isIndMatch
@@ -2009,7 +2109,8 @@ function renderMatchCard(m,i){
     }
     const _m1p=(m.team1Players||[])[0],_m1t=_m1p?allTeams().find(t=>t.players.includes(_m1p)):null;
     const _m2p=(m.team2Players||[])[0],_m2t=_m2p?allTeams().find(t=>t.players.includes(_m2p)):null;
-    const _c1=_m1t?_m1t.color:state.team1.color, _c2=_m2t?_m2t.color:state.team2.color;
+    const _mx=isMixedMatch(m);
+    const _c1=(!_mx&&_m1t)?_m1t.color:state.team1.color, _c2=(!_mx&&_m2t)?_m2t.color:state.team2.color;
     const dotBg=cls==="win1"?_c1:cls==="win2"?_c2:cls==="halve"?"rgba(0,39,76,0.25)":"rgba(0,39,76,0.08)";
     dots+=`<div style="display:flex;flex-direction:column;align-items:center;gap:1px;"><span style="font-size:7px;color:rgba(0,39,76,0.35);font-family:Arial;font-weight:bold;line-height:1;">${h}</span><div class="hp-dot" style="background:${dotBg};"></div></div>`;
   }
@@ -2117,6 +2218,49 @@ function renderMatches(){
 }
 
 /* \u2550\u2550\u2550 SCORECARD \u2550\u2550\u2550 */
+/* ═══ EVERYONE VS EVERYONE CARD ═══ */
+function renderFfaCard(m,i){
+  const pids=ffaPlayers(m),all=m.indPlayers||[],pairs=ffaPairs(m),tbl=ffaTable(m);
+  const total=m.totalHoles||18,cd=m.courseData||state.settings.courseData;
+  const par=h=>(cd&&cd.holes&&cd.holes[h-1])?cd.holes[h-1].par:4;
+  const pl=id=>state.players.find(p=>p.id===id)||{name:'?',handicap:0};
+  const gross=id=>{const pi=all.indexOf(id);let t=0,n=0,pp=0;for(let h=1;h<=total;h++){const d=(m.holes||{})[h];if(d&&d['p'+pi]!=null){t+=d['p'+pi];pp+=par(h);n++;}}return{t,n,vs:t-pp};};
+  const played=Object.keys(m.holes||{}).filter(h=>{const d=m.holes[h];return d&&all.some((_,pi)=>d['p'+pi]!=null);}).length;
+  const done=pairs.filter(x=>x.winner).length;
+  const cn=m.courseName||(m.courseData?m.courseData.name:(state.settings.courseData?state.settings.courseData.name:''));
+  const pill=pairs.length&&done===pairs.length?'<span class="mh-pill mh-final">Final</span>':played?'<span class="mh-pill">Thru '+played+'</span>':'<span class="mh-pill mh-dim">Not started</span>';
+  const order=[...pids].sort((a,b)=>tbl[b].pts-tbl[a].pts||tbl[b].w-tbl[a].w||gross(a).t-gross(b).t);
+  const leader=order.length&&tbl[order[0]].pts>0?order[0]:null;
+  const vsPar=v=>v===0?'E':v>0?'+'+v:String(v);
+  const lb=order.map((id,r)=>{const x=tbl[id],g=gross(id),p=pl(id);
+    return '<div class="ffa-row'+(id===leader?' lead':'')+'"><div class="ffa-rank">'+(id===leader?'🏆':r+1)+'</div>'+
+      '<div style="flex:1;min-width:0;"><div class="ffa-name">'+p.name+' <span>HCP '+(p.handicap<0?'+'+Math.abs(p.handicap):p.handicap)+'</span></div>'+
+      '<div class="ffa-rec">'+x.w+'W · '+x.l+'L · '+x.h+'H'+(g.n?' · '+g.t+' ('+vsPar(g.vs)+') thru '+g.n:'')+'</div></div>'+
+      '<div class="ffa-pts"><b>'+fmtHalf(x.pts)+'</b><span>pts</span></div></div>';}).join('');
+  const h2h=pairs.map(pr=>'<div class="ffa-pair"><span>'+pl(pr.a).name.split(' ')[0]+' <i>v</i> '+pl(pr.b).name.split(' ')[0]+'</span><b class="'+(pr.winner?'done':pr.played?'live':'')+'">'+pr.status+'</b></div>').join('');
+  const nine=(from,to,label)=>{
+    let hdr='<th class="nm">'+label+'</th>',pr='<th class="nm">Par</th>';
+    for(let h=from;h<=to;h++){hdr+='<th>'+h+'</th>';pr+='<td>'+par(h)+'</td>';}
+    hdr+='<th>'+(label==='Front'?'Out':'In')+'</th>';
+    let ps=0;for(let h=from;h<=to;h++)ps+=par(h);pr+='<td>'+ps+'</td>';
+    const rows=pids.map(id=>{const pi=all.indexOf(id);let t=0,any=false;let c='<td class="nm">'+pl(id).name.split(' ')[0]+'</td>';
+      for(let h=from;h<=to;h++){const d=(m.holes||{})[h],v=d?d['p'+pi]:null;if(v!=null){t+=v;any=true;}
+        const cls=v==null?'':v<par(h)?'bd':v>par(h)?'bg':'';c+='<td class="'+cls+'">'+(v!=null?v:'·')+'</td>';}
+      return '<tr>'+c+'<td class="tot">'+(any?t:'')+'</td></tr>';}).join('');
+    return '<table class="ffa-grid"><thead><tr>'+hdr+'</tr><tr class="par">'+pr+'</tr></thead><tbody>'+rows+'</tbody></table>';
+  };
+  const grid='<div class="ffa-grid-wrap">'+nine(1,Math.min(9,total),'Front')+(total>9?nine(10,total,'Back'):'')+'</div>';
+  const coll=isMatchCollapsed(m,i);
+  return '<div class="match-card'+(coll?' mc-collapsed':'')+'">'+
+    matchHeader(m,i,{course:cn,final:false,pill,played,canScore:true,withInd:false,summary:pids.length+' players · '+done+'/'+pairs.length+' head-to-heads decided'+(leader?' · '+pl(leader).name.split(' ')[0]+' leads':'')})+
+    '<div class="ffa">'+
+      (pids.length<2?'<div class="empty-state" style="padding:14px;">Add at least two players to this match.</div>':
+      '<div class="ffa-sec">Round robin <span>'+pairs.length+' head-to-heads · '+(m.format==='stroke'||m.format==='stableford'?'total score':'match play')+(m.useNet===false?', gross':', net')+'</span></div>'+lb+
+      '<div class="ffa-sec">Head-to-head</div>'+h2h+
+      '<div class="ffa-sec">Scores</div>'+grid)+
+    '</div></div>';
+}
+
 /* ═══ GROUPED MATCH RENDERING ═══ */
 function renderGroupedMatches(){
   const matches=state.matches;
@@ -2850,8 +2994,8 @@ function updHole(mi,h,t,v,par){
 
 /* \u2550\u2550\u2550 MATCH MODAL \u2550\u2550\u2550 */
 function openMatchModal(idx){
-  if(idx!=null){const m=state.matches[idx];matchDraft={editIdx:idx,format:m.format,totalHoles:m.totalHoles,matchType:m.matchType||'teams',useNet:m.useNet,skinsEnabled:m.skinsEnabled||false,skinsValue:m.skinsValue||5,indPlayers:[...(m.indPlayers||[])],indPlayerSides:{...(m.indPlayerSides||{})},linkedTeamMatch:false,createIndividuals:false,pairings:[],team1Players:[...(m.team1Players||[])],team2Players:[...(m.team2Players||[])],notes:m.notes||'',courseData:m.courseData||null,selectedTee:m.selectedTee||0,playerTees:{...(m.playerTees||{})},courseName:m.courseName||'',teeDate:m.teeDate||'',teeTime:m.teeTime||''};}
-  else matchDraft={editIdx:null,format:'fourball',totalHoles:state.settings.holes||18,matchType:'teams',useNet:true,skinsEnabled:false,skinsValue:5,indPlayers:[],indPlayerSides:{},linkedTeamMatch:false,createIndividuals:false,pairings:[],team1Players:[],team2Players:[],notes:'',courseData:state.settings.courseData||null,selectedTee:0,playerTees:{},courseName:'',teeDate:(state.eventType==='golftrip'&&state.trip&&state.trip.start)||'',teeTime:''};
+  if(idx!=null){const m=state.matches[idx];matchDraft={editIdx:idx,format:m.format,totalHoles:m.totalHoles,matchType:m.matchType||'teams',useNet:m.useNet,skinsEnabled:m.skinsEnabled||false,skinsValue:m.skinsValue||5,indPlayers:[...(m.indPlayers||[])],indPlayerSides:{...(m.indPlayerSides||{})},linkedTeamMatch:false,createIndividuals:false,pairings:[],team1Players:[...(m.team1Players||[])],team2Players:[...(m.team2Players||[])],notes:m.notes||'',courseData:m.courseData||null,selectedTee:m.selectedTee||0,playerTees:{...(m.playerTees||{})},courseName:m.courseName||'',teeDate:m.teeDate||'',teeTime:m.teeTime||'',ffa:!!m.ffa};}
+  else matchDraft={editIdx:null,format:'fourball',totalHoles:state.settings.holes||18,matchType:'teams',useNet:true,skinsEnabled:false,skinsValue:5,indPlayers:[],indPlayerSides:{},linkedTeamMatch:false,createIndividuals:false,pairings:[],team1Players:[],team2Players:[],notes:'',courseData:state.settings.courseData||null,selectedTee:0,playerTees:{},courseName:'',teeDate:(state.eventType==='golftrip'&&state.trip&&state.trip.start)||'',teeTime:'',ffa:false};
   renderMatchModal();
 }
 function renderMatchModal(){
@@ -2889,12 +3033,14 @@ function renderMatchModal(){
     }).join('')}</div></div>`;
   })():'';
   const fmtDesc=FORMAT_DESC[d.format]||'';
+  const _dMixed=!isInd&&isMixedMatch({team1Players:d.team1Players||[],team2Players:d.team2Players||[]});
   // Player pickers
   function chips(ids,color){if(!ids.length)return`<span style="font-size:11px;color:var(--text-dim);font-family:Arial;">None</span>`;return ids.map(id=>{const p=allPlayers.find(pl=>pl.id===id);return p?`<span class="selected-chip" style="background:${color}22;color:${color};border:1px solid ${color}44;">${p.name}</span>`:''}).join('');}
   function playerPicker(ids,color,name,side){
     if(!ids.length)return'';
-    return`<div class="team-section-label" style="color:${color};">${name}</div>`+ids.map(p=>{const sel=d[side+'Players']&&d[side+'Players'].includes(p.id);const ac=AVC[allPlayers.findIndex(pl=>pl.id===p.id)%AVC.length];const init=p.name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
-      return`<div class="player-pick-item ${sel?'selected':''}" onclick="togglePick('${p.id}','${side}')"><div class="pick-check">${sel?'✓':''}</div><div class="player-avatar" style="width:24px;height:24px;font-size:10px;background:${ac}22;color:${ac};">${init}</div><div style="flex:1;font-size:12px;font-family:Arial;">${p.name}</div><div style="font-size:11px;color:var(--text-muted);font-family:Arial;">HCP ${p.handicap<0?"+"+Math.abs(p.handicap):p.handicap}</div></div>`;}).join('');
+    const other=side==='team1'?'team2':'team1';
+    return`<div class="team-section-label" style="color:${color};">${name}</div>`+ids.map(p=>{const sel=d[side+'Players']&&d[side+'Players'].includes(p.id);const onOther=(d[other+'Players']||[]).includes(p.id);const ac=AVC[allPlayers.findIndex(pl=>pl.id===p.id)%AVC.length];const init=p.name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+      return`<div class="player-pick-item ${sel?'selected':''}${onOther?' on-other':''}" onclick="togglePick('${p.id}','${side}')"><div class="pick-check">${sel?'✓':''}</div><div class="player-avatar" style="width:24px;height:24px;font-size:10px;background:${ac}22;color:${ac};">${init}</div><div style="flex:1;font-size:12px;font-family:Arial;">${p.name}${onOther?` <span class="other-tag">${other==='team1'?'Side A':'Side B'}</span>`:''}</div><div style="font-size:11px;color:var(--text-muted);font-family:Arial;">HCP ${p.handicap<0?"+"+Math.abs(p.handicap):p.handicap}</div></div>`;}).join('');
   }
   const t1p=t1pids.map(id=>allPlayers.find(p=>p.id===id)).filter(Boolean);
   const t2p=t2pids.map(id=>allPlayers.find(p=>p.id===id)).filter(Boolean);
@@ -2909,9 +3055,9 @@ function renderMatchModal(){
       <div onclick="toggleIndPlayer('${p.id}')" class="pick-check">${sel?'✓':''}</div>
       <div class="player-avatar" style="width:24px;height:24px;font-size:10px;background:${ac}22;color:${ac};" onclick="toggleIndPlayer('${p.id}')">${init}</div>
       <div style="flex:1;font-size:12px;font-family:Arial;" onclick="toggleIndPlayer('${p.id}')">${p.name} <span style="color:var(--text-muted);">HCP ${p.handicap<0?"+"+Math.abs(p.handicap):p.handicap}</span></div>
-      ${sel?`<div style="display:flex;gap:3px;">
-        <div onclick="setIndSide('${p.id}','1')" style="padding:2px 8px;border-radius:10px;font-size:10px;cursor:pointer;background:${side==='1'?state.team1.color:'rgba(0,39,76,0.08)'};color:${side==='1'?'#fff':'var(--blue)'};">${state.team1.name}</div>
-        <div onclick="setIndSide('${p.id}','2')" style="padding:2px 8px;border-radius:10px;font-size:10px;cursor:pointer;background:${side==='2'?state.team2.color:'rgba(0,39,76,0.08)'};color:${side==='2'?'#fff':'var(--blue)'};">${state.team2.name}</div>
+      ${sel&&!d.ffa?`<div style="display:flex;gap:3px;">
+        <div onclick="setIndSide('${p.id}','1')" style="padding:2px 8px;border-radius:10px;font-size:10px;cursor:pointer;background:${side==='1'?'var(--blue)':'rgba(0,39,76,0.08)'};color:${side==='1'?'#fff':'var(--blue)'};">Side A</div>
+        <div onclick="setIndSide('${p.id}','2')" style="padding:2px 8px;border-radius:10px;font-size:10px;cursor:pointer;background:${side==='2'?'var(--maize)':'rgba(0,39,76,0.08)'};color:var(--blue);">Side B</div>
       </div>`:''}
     </div>`;
   }
@@ -2977,15 +3123,10 @@ function renderMatchModal(){
     <div class="form-group">
       <label class="form-label">Match Type</label>
       <div style="display:flex;gap:8px;margin-bottom:6px;">
-        <div onclick="draftSet('matchType','teams')" style="flex:1;padding:10px 8px;border-radius:var(--radius);border:2px solid ${!isInd?'var(--blue)':'var(--border)'};background:${!isInd?'rgba(0,39,76,0.08)':'#fff'};cursor:pointer;text-align:center;">
-          <div style="font-size:13px;font-weight:bold;color:${!isInd?'var(--blue)':'var(--text-muted)'};">🏆 Team</div>
-        </div>
-        <div onclick="draftSet('matchType','individual')" style="flex:1;padding:10px 8px;border-radius:var(--radius);border:2px solid ${isInd?'var(--blue)':'var(--border)'};background:${isInd?'rgba(0,39,76,0.08)':'#fff'};cursor:pointer;text-align:center;">
-          <div style="font-size:13px;font-weight:bold;color:${isInd?'var(--blue)':'var(--text-muted)'};">👤 Individual</div>
-        </div>
+        ${[['teams','🏆','Sides'],['individual','👤','Individual'],['ffa','⚔️','Everyone vs Everyone']].map(([k,ic,l])=>{const on=k==='ffa'?!!d.ffa:k==='individual'?(isInd&&!d.ffa):!isInd;return`<div onclick="setMatchKind('${k}')" class="mk-opt${on?' on':''}"><div class="mk-ic">${ic}</div><div class="mk-l">${l}</div></div>`;}).join('')}
       </div>
       <div style="font-size:11px;color:var(--text-muted);font-family:Arial;padding:6px 8px;background:rgba(0,39,76,0.04);border-radius:var(--radius);">
-        ${!isInd?'Players compete as two sides — one score per team per hole (or lowest ball for Four-Ball).':'Each player tracks their own score. Assign players to sides for match play result.'}
+        ${d.ffa?'Everyone plays their own ball and every player plays every other player head-to-head (4 players = 6 matches) from one scorecard. Each head-to-head uses the handicap difference between those two players.':!isInd?'Two sides, one score per side per hole (or lowest ball for Four-Ball). Pick anyone for either side — teammates can face each other.':'Each player tracks their own score. Put anyone on either side for the match play result.'}
       </div>
     </div>
     <div class="form-group">
@@ -3004,19 +3145,21 @@ function renderMatchModal(){
     </div>
     ${!isInd?`
     <div class="grid-2" style="gap:12px;margin-bottom:12px;">
-      <div><label class="form-label" style="color:${state.team1.color};">${state.team1.name} side</label>
-        <div class="selected-players-display" style="background:rgba(0,39,76,0.04);border-radius:var(--radius);padding:6px 8px;min-height:32px;margin-bottom:6px;">${chips(d.team1Players,state.team1.color)}</div>
-        <div class="player-picker">${playerPicker(t1p,state.team1.color,state.team1.name,'team1')}${unassigned.length?playerPicker(unassigned,'var(--text-muted)','Unassigned','team1'):''}</div>
+      <div><label class="form-label">${_dMixed?'Side A':state.team1.name+' side'}</label>
+        <div class="selected-players-display" style="background:rgba(0,39,76,0.04);border-radius:var(--radius);padding:6px 8px;min-height:32px;margin-bottom:6px;">${chips(d.team1Players,'#00274C')}</div>
+        <div class="player-picker">${playerPicker(t1p,'var(--blue)',state.team1.name,'team1')}${playerPicker(t2p,'var(--blue)',state.team2.name,'team1')}${unassigned.length?playerPicker(unassigned,'var(--text-muted)','Unassigned','team1'):''}</div>
       </div>
-      <div><label class="form-label" style="color:${state.team2.color};">${state.team2.name} side</label>
-        <div class="selected-players-display" style="background:rgba(0,39,76,0.04);border-radius:var(--radius);padding:6px 8px;min-height:32px;margin-bottom:6px;">${chips(d.team2Players,state.team2.color)}</div>
-        <div class="player-picker">${playerPicker(t2p,state.team2.color,state.team2.name,'team2')}${unassigned.length?playerPicker(unassigned,'var(--text-muted)','Unassigned','team2'):''}</div>
+      <div><label class="form-label">${_dMixed?'Side B':state.team2.name+' side'}</label>
+        <div class="selected-players-display" style="background:rgba(0,39,76,0.04);border-radius:var(--radius);padding:6px 8px;min-height:32px;margin-bottom:6px;">${chips(d.team2Players,'#8a6d00')}</div>
+        <div class="player-picker">${playerPicker(t2p,'var(--blue)',state.team2.name,'team2')}${playerPicker(t1p,'var(--blue)',state.team1.name,'team2')}${unassigned.length?playerPicker(unassigned,'var(--text-muted)','Unassigned','team2'):''}</div>
       </div>
-    </div>`:
-    `<div class="form-group"><label class="form-label">Players (tap to add, assign to team side)</label>
+    </div>
+    ${_dMixed?`<div class="info-box" style="margin:0 0 12px;font-size:12px;">🔀 Mixed teams. This match won't count toward team points, but it still counts toward Individual wins.</div>`:''}`:
+    `<div class="form-group"><label class="form-label">${d.ffa?'Players (tap everyone who is playing)':'Players (tap to add, then pick a side)'}</label>
+      ${d.ffa?`<div style="display:flex;gap:6px;margin-bottom:6px;"><button type="button" class="btn btn-sm btn-ghost" onclick="ffaSelectAll(true)">Select all</button><button type="button" class="btn btn-sm btn-ghost" onclick="ffaSelectAll(false)">Clear</button><span style="margin-left:auto;font-size:11px;color:var(--text-muted);align-self:center;">${(d.indPlayers||[]).length} players · ${((n)=>n*(n-1)/2)((d.indPlayers||[]).length)} head-to-heads</span></div>`:''}
       <div class="player-picker">${allPlayers.map(p=>indPlayerRow(p)).join('')}</div>
     </div>
-    <div style="padding:8px;background:rgba(0,39,76,0.04);border-radius:var(--radius);margin-bottom:12px;">
+    ${d.ffa?'':`<div style="padding:8px;background:rgba(0,39,76,0.04);border-radius:var(--radius);margin-bottom:12px;">
       <div onclick="matchDraft.linkedTeamMatch=!matchDraft.linkedTeamMatch;renderMatchModal();" style="display:flex;align-items:center;gap:12px;cursor:pointer;padding:4px 0;">
         <div style="width:48px;height:28px;border-radius:14px;background:${d.linkedTeamMatch?'var(--blue)':'rgba(0,39,76,0.15)'};flex-shrink:0;position:relative;transition:background 0.2s;">
           <div style="position:absolute;top:3px;${d.linkedTeamMatch?'right:3px':'left:3px'};width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.25);transition:all 0.2s;"></div>
@@ -3026,7 +3169,7 @@ function renderMatchModal(){
           <div style="font-size:11px;color:var(--text-muted);">Best individual score per side feeds into a linked team match automatically</div>
         </div>
       </div>
-    </div>`}
+    </div>`}`}
     ${!isInd&&!isEdit?`<div style="padding:8px;background:rgba(0,39,76,0.04);border-radius:var(--radius);margin-bottom:12px;">
       <div onclick="matchDraft.createIndividuals=!matchDraft.createIndividuals;renderMatchModal();" style="display:flex;align-items:center;gap:12px;cursor:pointer;padding:4px 0;">
         <div style="width:48px;height:28px;border-radius:14px;background:${d.createIndividuals?'var(--blue)':'rgba(0,39,76,0.15)'};flex-shrink:0;position:relative;transition:background 0.2s;">
@@ -3086,7 +3229,17 @@ function setIndSide(pid,side){
   matchDraft.indPlayerSides[pid]=side;
   renderMatchModal();
 }
-function togglePick(pid,side){const a=matchDraft[side+'Players'],i=a.indexOf(pid);if(i>=0)a.splice(i,1);else a.push(pid);renderMatchModal();}
+function togglePick(pid,side){const a=matchDraft[side+'Players'],i=a.indexOf(pid);if(i>=0)a.splice(i,1);else{a.push(pid);const o=matchDraft[(side==='team1'?'team2':'team1')+'Players'],j=o.indexOf(pid);if(j>=0)o.splice(j,1);}renderMatchModal();}
+function setMatchKind(k){
+  const d=matchDraft;
+  if(k==='ffa'){d.ffa=true;d.matchType='individual';d.linkedTeamMatch=false;
+    if(!(d.indPlayers||[]).length){d.indPlayers=[...new Set([...(d.team1Players||[]),...(d.team2Players||[])])];}
+    d.indPlayerSides={};(d.indPlayers||[]).forEach(id=>d.indPlayerSides[id]='1');
+    if(d.format==='fourball'||d.format==='foursomes'||d.format==='bestball'||d.format==='chapman'||d.format==='scramble')d.format='match';
+  } else {d.ffa=false;d.matchType=k;}
+  renderMatchModal();
+}
+function ffaSelectAll(on){const d=matchDraft;d.indPlayers=on?state.players.map(p=>p.id):[];d.indPlayerSides={};d.indPlayers.forEach(id=>d.indPlayerSides[id]='1');renderMatchModal();}
 function toggleComplete(i){
   mutate(()=>{
     const m=state.matches[i];
@@ -3125,6 +3278,7 @@ function removePairing(pi){
 
 function saveMatch(){
   const d=matchDraft;
+  if(d.ffa){d.matchType='individual';d.linkedTeamMatch=false;d.indPlayerSides={};(d.indPlayers||[]).forEach(id=>d.indPlayerSides[id]='1');if((d.indPlayers||[]).length<2){alert('Pick at least two players for Everyone vs Everyone.');return;}}
   const isInd=d.matchType==='individual';
   mutate(()=>{
     const base={
@@ -3132,7 +3286,7 @@ function saveMatch(){
       matchType:d.matchType||'teams',
       notes:d.notes||'',courseData:d.courseData,selectedTee:d.selectedTee||0,
       playerTees:{...(d.playerTees||{})},
-      courseName:matchCourseNameFromDraft(d),teeDate:d.teeDate||'',teeTime:d.teeTime||'',
+      courseName:matchCourseNameFromDraft(d),teeDate:d.teeDate||'',teeTime:d.teeTime||'',ffa:!!d.ffa,
       matchBets:[]
     };
     if(d.editIdx!=null){
@@ -3394,7 +3548,7 @@ function renderPRow(p,tn){
   </div>`;
 }
 function renderUnassigned(){const a=new Set([...(state.team1.players||[]),...(state.team2.players||[]),...(state.extraTeams||[]).flatMap(t=>t.players||[])]);const ua=state.players.filter(p=>!a.has(p.id));return ua.length?ua.map(p=>renderPRow(p,0)).join(''):`<div class="empty-state" style="padding:12px;">All players assigned.</div>`;}
-function pRecord(pid){let w=0,l=0,h=0;state.matches.forEach(m=>{if(isRollupChild(m))return;const i1=(m.team1Players||[]).includes(pid),i2=(m.team2Players||[]).includes(pid);if(!i1&&!i2)return;const r=mResult(m);if(r.winner==='team1'&&i1)w++;else if(r.winner==='team2'&&i2)w++;else if(r.winner==='half')h++;else if(r.winner)l++;});return{w,l,h};}
+function pRecord(pid){let w=0,l=0,h=0;state.matches.forEach(m=>{if(isRollupChild(m))return;if(m.ffa){const x=ffaTable(m)[pid];if(x){w+=x.w;l+=x.l;h+=x.h;}return;}const i1=(m.team1Players||[]).includes(pid),i2=(m.team2Players||[]).includes(pid);if(!i1&&!i2)return;const r=mResult(m);if(r.winner==='team1'&&i1)w++;else if(r.winner==='team2'&&i2)w++;else if(r.winner==='half')h++;else if(r.winner)l++;});return{w,l,h};}
 function updateHcpDisplay(el){
   const val=parseFloat(el.value);
   const disp=document.getElementById('p-hdcp-display');
